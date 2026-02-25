@@ -1,16 +1,29 @@
-baseurl: /tufte-jekyll
-title: Tufte-Jekyll
-subtitle: Content-centric blogging
-author: clay harmon
+baseurl:
+title: Randall Bennington
+subtitle: Trust, AI & Cultural Patterns
+author: Randall Bennington
 simple_search: http://google.com/search
-description: A Jekyll theme for content-rich sites
+description: Essays on trust, AI, and cultural patterns by Randall Bennington
 name: tufte
 markdown: kramdown
 markdown_ext: "markdown,mkdown,mkdn,mkd,md"
 permalink: /articles/:short_year/:title
 timezone: America/New_York
 excerpt_separator: <!--more-->  # you can specify your own separator, of course.
-exclude: ['Gemfile', 'Gemfile.lock', 'Rakefile', 'UploadToGithub.Rakefile', 'README.md']
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - Rakefile
+  - UploadToGithub.Rakefile
+  - README.md
+  - scripts/
+  - sparklines-master/
+  - sparklines-master.zip
+  - substack_backup/
+  - substack_backup.zip
+  - color_swatch_1.webp
+  - color_swatch_2.jpeg
+  - .claude/
 post:
   template: _post.txt
   extension: md

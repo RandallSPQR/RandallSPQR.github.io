@@ -1,0 +1,135 @@
+# Link Domain Classification Database
+# Used by link-icons.js to identify and classify external links
+
+# Academic & Research Sources
+academic:
+  - domain: "wikipedia.org"
+    icon: "wikipedia"
+    color: "#000"
+    name: "Wikipedia"
+
+  - domain: "arxiv.org"
+    icon: "arxiv"
+    color: "#b31b1b"
+    name: "arXiv"
+
+  - domain: "archive.org"
+    icon: "archive"
+    color: "#666"
+    name: "Internet Archive"
+
+  - domain: "pubmed.ncbi.nlm.nih.gov"
+    icon: "pubmed"
+    color: "#326891"
+    name: "PubMed"
+
+  - domain: "ncbi.nlm.nih.gov"
+    icon: "pubmed"
+    color: "#326891"
+    name: "NCBI"
+
+  - domain: "scholar.google.com"
+    icon: "doc"
+    color: "#4285f4"
+    name: "Google Scholar"
+
+  - domain: "jstor.org"
+    icon: "doc"
+    color: "#8b0000"
+    name: "JSTOR"
+
+  - domain: "sciencedirect.com"
+    icon: "doc"
+    color: "#ff6c00"
+    name: "ScienceDirect"
+
+  - domain: "springer.com"
+    icon: "doc"
+    color: "#ffc600"
+    name: "Springer"
+
+  - domain: "nature.com"
+    icon: "doc"
+    color: "#036"
+    name: "Nature"
+
+# Technology & Code
+technology:
+  - domain: "github.com"
+    icon: "github"
+    color: "#181717"
+    name: "GitHub"
+
+  - domain: "stackoverflow.com"
+    icon: "doc"
+    color: "#f48024"
+    name: "Stack Overflow"
+
+  - domain: "medium.com"
+    icon: "doc"
+    color: "#000"
+    name: "Medium"
+
+# AI/ML Organizations
+ai_research:
+  - domain: "openai.com"
+    icon: "doc"
+    color: "#10a37f"
+    name: "OpenAI"
+
+  - domain: "deepmind.com"
+    icon: "doc"
+    color: "#00d4ff"
+    name: "DeepMind"
+
+  - domain: "anthropic.com"
+    icon: "doc"
+    color: "#191918"
+    name: "Anthropic"
+
+# News & Media
+media:
+  - domain: "nytimes.com"
+    icon: "doc"
+    color: "#000"
+    name: "New York Times"
+
+  - domain: "theguardian.com"
+    icon: "doc"
+    color: "#052962"
+    name: "The Guardian"
+
+  - domain: "bbc.com"
+    icon: "doc"
+    color: "#000"
+    name: "BBC"
+
+  - domain: "bbc.co.uk"
+    icon: "doc"
+    color: "#000"
+    name: "BBC"
+
+# Social/Community
+social:
+  - domain: "reddit.com"
+    icon: "doc"
+    color: "#ff4500"
+    name: "Reddit"
+
+  - domain: "twitter.com"
+    icon: "doc"
+    color: "#1da1f2"
+    name: "Twitter"
+
+  - domain: "x.com"
+    icon: "doc"
+    color: "#000"
+    name: "X"
+
+  - domain: "youtube.com"
+    icon: "video"
+    color: "#ff0000"
+    name: "YouTube"
+
+# File Extensions (handled separately in JS)
+# These are managed by the link-icons.js script

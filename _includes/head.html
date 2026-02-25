@@ -34,8 +34,21 @@
 </script>
 
 <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>  
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 {% endif %}
+
+  <!-- Load up Sparklines script if needed ... specify in /_data/options.yml file-->
+  {% if site.data.options.sparklines %}
+    <script src="{{ "/assets/js/sparklines.js" | prepend: site.baseurl }}" defer></script>
+  {% endif %}
+
+  <!-- Load up Link Icons script if needed ... specify in /_data/options.yml file-->
+  {% if site.data.options.link_icons %}
+    <script src="{{ "/assets/js/link-icons.js" | prepend: site.baseurl }}" defer></script>
+  {% endif %}
+
+  <!-- Load Twitter widget script for tweet embeds -->
+  <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 
   <link rel="stylesheet" type="text/css" href="{{ "/css/tufte.css" | prepend: site.baseurl }}">
   <!-- <link rel="stylesheet" type="text/css" href="{{ "/css/print.css" | prepend: site.baseurl }}" media="print"> -->

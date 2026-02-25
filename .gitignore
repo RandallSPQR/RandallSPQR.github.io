@@ -1,5 +1,23 @@
 _site
 .sass-cache
 .jekyll-cache
-.DS\_Store
+.DS_Store
 config.codekit
+
+# Dev/reference files
+sparklines-master/
+sparklines-master.zip
+substack_backup/
+substack_backup.zip
+color_swatch_1.webp
+color_swatch_2.jpeg
+scripts/
+
+# Editor/IDE
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+.claude/

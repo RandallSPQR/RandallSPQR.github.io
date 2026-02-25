@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mersenne Prime Synth-Viz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            /* Tufte Forest theme - light UI */
+            --bg: #FFFFFF;
+            --bg-panel: #f9f8f4;
+            --bg-surface: #f0efe8;
+            --border: #8fa87a;
+            --border-bright: #4F5F39;
+            --text: #4F5F39;
+            --text-dim: #6b7e55;
+            --text-bright: #3a4528;
+            --accent: #DD6439;
+            --accent-dim: #c45530;
+            --accent-glow: rgba(221, 100, 57, 0.08);
+            --danger: #a44;
+
+            /* Dark canvas area (kept from original) */
+            --canvas-bg: #0a0a0f;
+            --canvas-panel: #0d0d14;
+            --canvas-border: #1e1e2e;
+            --canvas-text: #6a6a7e;
+        }
+        
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Source Serif 4', Georgia, serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Dark canvas area overrides */
+        #viz-panel { background: var(--canvas-bg); }
+        #canvas-container { background: var(--canvas-bg); }
+        #legend {
+            background: rgba(10, 10, 15, 0.92) !important;
+            border-color: var(--canvas-border) !important;
+            color: #6a6a7e !important;
+        }
+        #legend .legend-row { color: #6a6a7e !important; }
+        #loading { color: #6a6a7e !important; }
+        #progress-bar { background: var(--accent); }
+        
+        /* ============================================
+           LAYOUT: Header + Split Pane
+           ============================================ */
+        
+        #app {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        
+        #header {
+            padding: 10px 20px;
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            flex-shrink: 0;
+        }
+        
+        #header h1 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            color: var(--text-dim);
+            margin-bottom: 6px;
+        }
+
+        #header h1 span {
+            color: var(--accent);
+            font-weight: 500;
+        }
+        
+        #split-pane {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        /* ============================================
+           README PANEL (Left)
+           ============================================ */
+        
+        #readme-panel {
+            width: 38%;
+            min-width: 320px;
+            max-width: 520px;
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+            background: var(--bg-panel);
+            padding: 32px 28px 60px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-bright) transparent;
+        }
+        
+        #readme-panel::-webkit-scrollbar {
+            width: 6px;
+        }
+        #readme-panel::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        #readme-panel::-webkit-scrollbar-thumb {
+            background: var(--border-bright);
+            border-radius: 3px;
+        }
+        
+        /* README Typography */
+        
+        #readme-panel h2 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin: 36px 0 14px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        #readme-panel h2:first-child {
+            margin-top: 0;
+        }
+        
+        #readme-panel h3 {
+            font-family: 'Source Serif 4', Georgia, serif;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text-bright);
+            margin: 24px 0 10px;
+        }
+        
+        #readme-panel p {
+            font-size: 15px;
+            line-height: 1.7;
+            margin: 0 0 14px;
+            color: var(--text);
+        }
+        
+        #readme-panel em {
+            font-style: italic;
+            color: var(--text-dim);
+        }
+        
+        #readme-panel strong {
+            font-weight: 600;
+            color: var(--text-bright);
+        }
+        
+        #readme-panel code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            background: var(--bg-surface);
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: var(--accent);
+        }
+        
+        #readme-panel .math {
+            font-family: 'Source Serif 4', Georgia, serif;
+            font-style: italic;
+            color: var(--text-bright);
+        }
+        
+        #readme-panel .footnote {
+            font-size: 13px;
+            color: var(--text-dim);
+            line-height: 1.6;
+            margin: 8px 0;
+        }
+        
+        /* Preset Buttons */
+        
+        .preset-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-bright);
+            color: var(--text);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 4px 4px 4px 0;
+            transition: all 0.15s;
+            white-space: nowrap;
+        }
+        
+        .preset-btn:hover {
+            background: var(--accent-glow);
+            border-color: var(--accent-dim);
+            color: var(--text-bright);
+        }
+        
+        .preset-btn:active {
+            transform: scale(0.97);
+        }
+        
+        .preset-btn .play-icon {
+            color: var(--accent);
+            font-size: 10px;
+        }
+        
+        .preset-group {
+            margin: 12px 0 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2px;
+        }
+        
+        /* Divider */
+        .readme-divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 28px 0;
+        }
+        
+        /* ============================================
+           VIZ PANEL (Right)
+           ============================================ */
+        
+        #viz-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: var(--bg);
+        }
+        
+        #controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 8px 16px;
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        #controls label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--text-dim);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        #controls select, #controls input[type="number"] {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-bright);
+            color: var(--text);
+            padding: 4px 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            border-radius: 3px;
+        }
+        
+        #controls input[type="range"] {
+            width: 80px;
+            accent-color: var(--accent);
+        }
+        
+        #controls button {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            padding: 5px 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            border: 1px solid var(--border-bright);
+            background: var(--bg-surface);
+            color: var(--text);
+            transition: all 0.12s;
+        }
+        
+        #controls button:hover {
+            background: var(--accent-glow);
+            border-color: var(--accent-dim);
+        }
+        
+        #controls button.active-sound {
+            background: rgba(221, 100, 57, 0.12);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        #startBtn {
+            background: rgba(221, 100, 57, 0.08) !important;
+            border-color: var(--accent-dim) !important;
+            color: var(--accent) !important;
+        }
+        #startBtn:hover {
+            background: rgba(221, 100, 57, 0.18) !important;
+        }
+        
+        #stats {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--text-dim);
+            margin-left: auto;
+        }
+        
+        #canvas-container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #primeCanvas {
+            display: block;
+        }
+        
+        #legend {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(10, 10, 15, 0.88);
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+        }
+        
+        #legend .legend-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 3px 0;
+            color: var(--text-dim);
+        }
+        
+        .legend-shape {
+            width: 16px;
+            height: 16px;
+            border: 1px solid #333;
+            flex-shrink: 0;
+        }
+        
+        .legend-canvas {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+        
+        #progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.1s;
+        }
+        
+        #loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+        
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        
+        @media (max-width: 900px) {
+            #split-pane {
+                flex-direction: column;
+            }
+            #readme-panel {
+                width: 100%;
+                max-width: none;
+                min-width: auto;
+                max-height: 40vh;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div id="header">
+            <h1><span>MERSENNE</span> PRIME SYNTH-VIZ</h1>
+        </div>
+        
+        <div id="split-pane">
+            <!-- ========== README PANEL ========== -->
+            <div id="readme-panel">
+                
+                <h2>What You're Looking At</h2>
+                
+                <p>A Mersenne prime is a prime number of the form <span class="math">2<sup>p</sup> &minus; 1</span>. The smallest is 3. The largest known has <strong>41 million digits</strong> and was discovered in 2024 by a network of volunteers who've been searching since 1996.</p>
+                
+                <p>This tool computes these primes in your browser using arbitrary-precision arithmetic, then renders every digit as a colored block in a scrolling grid. Turn on the sound and each row becomes a musical phrase &mdash; the digits play notes on a pentatonic scale, turning pure mathematics into something you can see and hear simultaneously.</p>
+                
+                <p>The two largest Mersenne primes were published as <em>printed books the size of doorstops</em> &mdash; thousands of pages of digits. This is a different approach: what if you could <em>experience</em> these numbers instead of reading them?</p>
+                
+                <hr class="readme-divider">
+                
+                <h2>Guided Demonstrations</h2>
+                
+                <p>Start here. Each button loads a preset that reveals something different about these numbers.</p>
+                
+                <h3>I. The Audible Prime</h3>
+                
+                <p>Euler verified <span class="math">2<sup>31</sup> &minus; 1 = 2,147,483,647</span> by hand in 1772. Ten digits. At 10 columns you hear each one individually &mdash; a plucked string playing the melody of a number that took a genius months to confirm.</p>
+                
+                <div class="preset-group">
+                    <button class="preset-btn" onclick="loadPreset({prime:31, columns:10, blockSize:8, palette:'warmCool', instrument:'plucked', speed:40, shape:'shapes'})">
+                        <span class="play-icon">&#9654;</span> M8 · Plucked · Warm→Cool · Shapes
+                    </button>
+                    <button class="preset-btn" onclick="loadPreset({prime:31, columns:10, blockSize:8, palette:'original', instrument:'bell', speed:40, shape:'shapes'})">
+                        <span class="play-icon">&#9654;</span> M8 · Bell · Original · Shapes
+                    </button>
+                </div>
+                
+                <h3>II. The Mosaic</h3>
+                
+                <p><span class="math">2<sup>521</sup> &minus; 1</span> has 157 digits. At 20 columns with shapes enabled, each digit becomes a distinct glyph &mdash; ring, cross, triangle, star &mdash; and the grid reads like a mathematical textile. The number becomes a pattern you recognize before you understand it.</p>
+                
+                <div class="preset-group">
+                    <button class="preset-btn" onclick="loadPreset({prime:521, columns:20, blockSize:10, palette:'neon', instrument:'piano', speed:50, shape:'shapes'})">
+                        <span class="play-icon">&#9654;</span> M13 · Piano · Neon · Shapes
+                    </button>
+                    <button class="preset-btn" onclick="loadPreset({prime:521, columns:20, blockSize:10, palette:'pastel', instrument:'plucked', speed:50, shape:'shapes'})">
+                        <span class="play-icon">&#9654;</span> M13 · Plucked · Pastels · Shapes
+                    </button>
+                </div>
+                
+                <h3>III. The Texture</h3>
+                
+                <p>At 3,376 digits, <span class="math">2<sup>11213</sup> &minus; 1</span> is large enough that patterns emerge at a distance. Widen the columns and the prime becomes an ambient texture &mdash; chords instead of melodies, clusters instead of notes. The sound of a number too large to comprehend but not too large to <em>feel</em>.</p>
+                
+                <div class="preset-group">
+                    <button class="preset-btn" onclick="loadPreset({prime:11213, columns:60, blockSize:4, palette:'warmCool', instrument:'soft', speed:80, shape:'squares'})">
+                        <span class="play-icon">&#9654;</span> M23 · Soft · Warm→Cool · 60col
+                    </button>
+                    <button class="preset-btn" onclick="loadPreset({prime:11213, columns:30, blockSize:6, palette:'original', instrument:'bell', speed:60, shape:'shapes'})">
+                        <span class="play-icon">&#9654;</span> M23 · Bell · Shapes · 30col
+                    </button>
+                </div>
+                
+                <h3>IV. The Landscape</h3>
+                
+                <p>Beyond 200,000 digits, individual blocks blur into terrain. <span class="math">2<sup>756839</sup> &minus; 1</span> at 200 columns and 2px blocks is a canvas nearly four feet tall at screen resolution. The digit-shapes collapse to pixels here &mdash; only color survives. This is what a quarter-million-digit number <em>looks like</em>.</p>
+                
+                <div class="preset-group">
+                    <button class="preset-btn" onclick="loadPreset({prime:756839, columns:200, blockSize:2, palette:'warmCool', instrument:'plucked', speed:150, shape:'squares'})">
+                        <span class="play-icon">&#9654;</span> M32 · Warm→Cool · 200col
+                    </button>
+                    <button class="preset-btn" onclick="loadPreset({prime:756839, columns:200, blockSize:2, palette:'neon', instrument:'harsh', speed:200, shape:'squares'})">
+                        <span class="play-icon">&#9654;</span> M32 · Neon · Harsh · Fast
+                    </button>
+                </div>
+                
+                <hr class="readme-divider">
+                
+                <h2>The Shapes</h2>
+                
+                <p>When block size is 4px or larger, each digit can be rendered as a unique geometric form. The mapping follows the geometry of the number itself:</p>
+                
+                <p><strong>0</strong> Ring (emptiness) · <strong>1</strong> Line (unity) · <strong>2</strong> Cross (intersection) · <strong>3</strong> Triangle ▲ · <strong>4</strong> Square ■ · <strong>5</strong> Pentagram ★ · <strong>6</strong> Hexagon ⬡ · <strong>7</strong> Triangle ▽ · <strong>8</strong> Circle ● · <strong>9</strong> Star ✶</p>
+                
+                <p>Below 4px the shapes fall back to filled squares automatically &mdash; at that scale a circle and a square are the same pixel.</p>
+                
+                <hr class="readme-divider">
+                
+                <h2>The Sound</h2>
+                
+                <p>Each digit 0&ndash;9 maps to a note on the A minor pentatonic scale across two octaves. What you hear depends on the column count:</p>
+                
+                <p><strong>&le;32 columns</strong>: melodic mode &mdash; each digit plays in sequence across the row, an arpeggio. <strong>33&ndash;128 columns</strong>: chordal &mdash; sampled digits play simultaneously. <strong>129+ columns</strong>: textural &mdash; digit frequencies weighted by distribution, a tone cluster.</p>
+                
+                <p>Six instruments: Karplus-Strong plucked string, synthesized piano with hammer noise, FM bell, and three raw oscillators (sine, triangle, sawtooth).</p>
+                
+                <hr class="readme-divider">
+                
+                <h2>About</h2>
+                
+                <p>Marin Mersenne (1588&ndash;1648) was a French friar who maintained a correspondence network with nearly 140 scientists across Europe &mdash; Descartes, Pascal, Fermat, Galileo. In 1644 he claimed to know which numbers of the form <span class="math">2<sup>n</sup> &minus; 1</span> were prime. He was wrong about several, but the numbers kept his name.</p>
+                
+                <p>Euler hand-verified <span class="math">2<sup>31</sup> &minus; 1</span> in 1772. The Lucas-Lehmer test (1878/1930) made larger searches possible. Since 1996, <strong>GIMPS</strong> &mdash; the Great Internet Mersenne Prime Search &mdash; has coordinated thousands of volunteers running the test on their home computers. Every Mersenne prime discovered since M35 came from GIMPS.</p>
+                
+                <p>There are 52 known Mersenne primes. Nobody knows if there are infinitely many.</p>
+                
+                <p class="footnote"><em>All computation happens in your browser. No server, no dependencies. One HTML file.</em></p>
+                
+            </div>
+            
+            <!-- ========== VIZ PANEL ========== -->
+            <div id="viz-panel">
+                <div id="controls">
+                    <label>Prime:
+                        <select id="primeSelect">
+                            <option value="2">M1: 2²−1 (1 digit)</option>
+                            <option value="3">M2: 2³−1 (1)</option>
+                            <option value="5">M3: 2⁵−1 (2)</option>
+                            <option value="7">M4: 2⁷−1 (3)</option>
+                            <option value="13">M5: 2¹³−1 (4)</option>
+                            <option value="17">M6: 2¹⁷−1 (6)</option>
+                            <option value="19">M7: 2¹⁹−1 (6)</option>
+                            <option value="31" selected>M8: 2³¹−1 (10)</option>
+                            <option value="61">M9: 2⁶¹−1 (19)</option>
+                            <option value="89">M10: 2⁸⁹−1 (27)</option>
+                            <option value="107">M11: 2¹⁰⁷−1 (33)</option>
+                            <option value="127">M12: 2¹²⁷−1 (39)</option>
+                            <option value="521">M13: 2⁵²¹−1 (157)</option>
+                            <option value="607">M14: 2⁶⁰⁷−1 (183)</option>
+                            <option value="1279">M15: 2¹²⁷⁹−1 (386)</option>
+                            <option value="2203">M16: 2²²⁰³−1 (664)</option>
+                            <option value="2281">M17: 2²²⁸¹−1 (687)</option>
+                            <option value="3217">M18: 2³²¹⁷−1 (969)</option>
+                            <option value="4253">M19: 2⁴²⁵³−1 (1,281)</option>
+                            <option value="4423">M20: 2⁴⁴²³−1 (1,332)</option>
+                            <option value="9689">M21: 2⁹⁶⁸⁹−1 (2,917)</option>
+                            <option value="9941">M22: 2⁹⁹⁴¹−1 (2,993)</option>
+                            <option value="11213">M23: 2¹¹²¹³−1 (3,376)</option>
+                            <option value="19937">M24: 2¹⁹⁹³⁷−1 (6,002)</option>
+                            <option value="21701">M25: 2²¹⁷⁰¹−1 (6,533)</option>
+                            <option value="23209">M26: 2²³²⁰⁹−1 (6,987)</option>
+                            <option value="44497">M27: 2⁴⁴⁴⁹⁷−1 (13,395)</option>
+                            <option value="86243">M28: 2⁸⁶²⁴³−1 (25,962)</option>
+                            <option value="110503">M29: 2¹¹⁰⁵⁰³−1 (33,265)</option>
+                            <option value="132049">M30: 2¹³²⁰⁴⁹−1 (39,751)</option>
+                            <option value="216091">M31: 2²¹⁶⁰⁹¹−1 (65,050)</option>
+                            <option value="756839">M32: 2⁷⁵⁶⁸³⁹−1 (227,832)</option>
+                            <option value="859433">M33: 2⁸⁵⁹⁴³³−1 (258,716)</option>
+                            <option value="1257787">M34: 2¹²⁵⁷⁷⁸⁷−1 (378,632)</option>
+                            <option value="1398269">M35: 2¹³⁹⁸²⁶⁹−1 (420,921)</option>
+                            <option value="2976221">M36: 2²⁹⁷⁶²²¹−1 (895,932)</option>
+                            <option value="3021377">M37: 2³⁰²¹³⁷⁷−1 (909,526)</option>
+                            <option value="6972593">M38: 2⁶⁹⁷²⁵⁹³−1 (2,098,960)</option>
+                            <option value="13466917">M39: 2¹³⁴⁶⁶⁹¹⁷−1 (4,053,946)</option>
+                            <option value="20996011">M40: 2²⁰⁹⁹⁶⁰¹¹−1 (6,320,430)</option>
+                            <option value="24036583">M41: 2²⁴⁰³⁶⁵⁸³−1 (7,235,733)</option>
+                            <option value="25964951">M42: 2²⁵⁹⁶⁴⁹⁵¹−1 (7,816,230)</option>
+                            <option value="30402457">M43: 2³⁰⁴⁰²⁴⁵⁷−1 (9,152,052)</option>
+                            <option value="32582657">M44: 2³²⁵⁸²⁶⁵⁷−1 (9,808,358)</option>
+                            <option value="37156667">M45: 2³⁷¹⁵⁶⁶⁶⁷−1 (11,185,272)</option>
+                            <option value="42643801">M46: 2⁴²⁶⁴³⁸⁰¹−1 (12,837,064)</option>
+                            <option value="43112609">M47: 2⁴³¹¹²⁶⁰⁹−1 (12,978,189)</option>
+                            <option value="57885161">M48: 2⁵⁷⁸⁸⁵¹⁶¹−1 (17,425,170)</option>
+                            <option value="74207281">M49: 2⁷⁴²⁰⁷²⁸¹−1 (22,338,618)</option>
+                            <option value="77232917">M50: 2⁷⁷²³²⁹¹⁷−1 (23,249,425)</option>
+                            <option value="82589933">M51: 2⁸²⁵⁸⁹⁹³³−1 (24,862,048)</option>
+                            <option value="136279841">M52: 2¹³⁶²⁷⁹⁸⁴¹−1 (41,024,320)</option>
+                        </select>
+                    </label>
+                    <label>Palette:
+                        <select id="paletteSelect">
+                            <option value="original">Original</option>
+                            <option value="neon">Neon</option>
+                            <option value="pastel">Pastels</option>
+                            <option value="warmCool">Warm→Cool</option>
+                            <option value="primeEven">Primes & Evens</option>
+                            <option value="evenOdd">Evens & Odds</option>
+                        </select>
+                    </label>
+                    <label>Shape:
+                        <select id="shapeSelect">
+                            <option value="squares">Squares</option>
+                            <option value="shapes">Shapes</option>
+                            <option value="primeComposite">Prime/Composite</option>
+                        </select>
+                    </label>
+                    <label>Block:
+                        <input type="number" id="blockSize" value="3" min="1" max="20" style="width: 44px">
+                    </label>
+                    <label>Cols:
+                        <input type="number" id="columns" value="40" min="10" max="1000" style="width: 52px">
+                    </label>
+                    <label>Speed:
+                        <input type="range" id="speed" min="10" max="500" value="100" style="width: 70px">
+                    </label>
+                    <button id="startBtn">Generate</button>
+                    <button id="pauseBtn" disabled>Pause</button>
+                    <button id="soundBtn" disabled>🔇 Off</button>
+                    <label>Inst:
+                        <select id="instrumentSelect">
+                            <option value="plucked">Plucked</option>
+                            <option value="piano">Piano</option>
+                            <option value="bell">Bell</option>
+                            <option value="sine">Sine</option>
+                            <option value="soft">Soft</option>
+                            <option value="harsh">Harsh</option>
+                        </select>
+                    </label>
+                    <button id="exportBtn" disabled>PNG</button>
+                    <div id="stats"></div>
+                </div>
+                <div id="canvas-container">
+                    <canvas id="primeCanvas"></canvas>
+                    <div id="legend"></div>
+                    <div id="progress-bar"></div>
+                    <div id="loading" style="display: none;">Calculating prime...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // SHAPE SYSTEM
+        // ============================================
+        
+        let currentShapeMode = 'squares';
+        
+        const SHAPE_NAMES = [
+            'Ring',       // 0
+            'Line',       // 1
+            'Cross',      // 2
+            'Tri ▲',      // 3
+            'Square',     // 4
+            'Pentagram',  // 5
+            'Hexagon',    // 6
+            'Tri ▽',      // 7
+            'Circle',     // 8
+            'Star'        // 9
+        ];
+        
+        // Determine what shape to draw for a digit given the current mode
+        function getShapeForDigit(digit) {
+            if (currentShapeMode === 'squares') return 'square';
+            if (currentShapeMode === 'shapes') {
+                return ['ring','line','cross','triUp','square','pentagram','hexagon','triDown','circle','star'][digit];
+            }
+            if (currentShapeMode === 'primeComposite') {
+                // Prime digits: 2, 3, 5, 7 → circle; 0, 1 → diamond; rest → square
+                if ([2,3,5,7].includes(digit)) return 'circle';
+                if ([0,1].includes(digit)) return 'diamond';
+                return 'square';
+            }
+            return 'square';
+        }
+        
+        // Master shape drawing function
+        function drawShape(ctx, cx, cy, size, shapeType, color) {
+            const r = size / 2;
+            const s = size * 0.42; // shape radius (slight inset from cell edge)
+            
+            ctx.fillStyle = color;
+            ctx.strokeStyle = color;
+            
+            switch (shapeType) {
+                case 'square':
+                    ctx.fillRect(cx - r, cy - r, size, size);
+                    break;
+                    
+                case 'circle':
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, s, 0, Math.PI * 2);
+                    ctx.fill();
+                    break;
+                    
+                case 'ring':
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, s, 0, Math.PI * 2);
+                    ctx.lineWidth = Math.max(1, size * 0.12);
+                    ctx.stroke();
+                    break;
+                    
+                case 'line':
+                    ctx.lineWidth = Math.max(1, size * 0.15);
+                    ctx.beginPath();
+                    ctx.moveTo(cx, cy - s);
+                    ctx.lineTo(cx, cy + s);
+                    ctx.stroke();
+                    break;
+                    
+                case 'cross':
+                    ctx.lineWidth = Math.max(1, size * 0.12);
+                    ctx.beginPath();
+                    ctx.moveTo(cx - s * 0.7, cy);
+                    ctx.lineTo(cx + s * 0.7, cy);
+                    ctx.moveTo(cx, cy - s * 0.7);
+                    ctx.lineTo(cx, cy + s * 0.7);
+                    ctx.stroke();
+                    break;
+                    
+                case 'triUp': {
+                    ctx.beginPath();
+                    ctx.moveTo(cx, cy - s);
+                    ctx.lineTo(cx + s * 0.87, cy + s * 0.5);
+                    ctx.lineTo(cx - s * 0.87, cy + s * 0.5);
+                    ctx.closePath();
+                    ctx.fill();
+                    break;
+                }
+                    
+                case 'triDown': {
+                    ctx.beginPath();
+                    ctx.moveTo(cx, cy + s);
+                    ctx.lineTo(cx + s * 0.87, cy - s * 0.5);
+                    ctx.lineTo(cx - s * 0.87, cy - s * 0.5);
+                    ctx.closePath();
+                    ctx.fill();
+                    break;
+                }
+                    
+                case 'diamond': {
+                    ctx.beginPath();
+                    ctx.moveTo(cx, cy - s);
+                    ctx.lineTo(cx + s, cy);
+                    ctx.lineTo(cx, cy + s);
+                    ctx.lineTo(cx - s, cy);
+                    ctx.closePath();
+                    ctx.fill();
+                    break;
+                }
+                    
+                case 'pentagram': {
+                    drawStar(ctx, cx, cy, 5, s, s * 0.38, color);
+                    break;
+                }
+                    
+                case 'hexagon': {
+                    ctx.beginPath();
+                    for (let i = 0; i < 6; i++) {
+                        const angle = (Math.PI / 3) * i - Math.PI / 6;
+                        const px = cx + s * Math.cos(angle);
+                        const py = cy + s * Math.sin(angle);
+                        if (i === 0) ctx.moveTo(px, py);
+                        else ctx.lineTo(px, py);
+                    }
+                    ctx.closePath();
+                    ctx.fill();
+                    break;
+                }
+                    
+                case 'star': {
+                    drawStar(ctx, cx, cy, 6, s, s * 0.45, color);
+                    break;
+                }
+            }
+        }
+        
+        // Utility: draw an N-pointed star
+        function drawStar(ctx, cx, cy, points, outerR, innerR, color) {
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            for (let i = 0; i < points * 2; i++) {
+                const r = i % 2 === 0 ? outerR : innerR;
+                const angle = (Math.PI / points) * i - Math.PI / 2;
+                const px = cx + r * Math.cos(angle);
+                const py = cy + r * Math.sin(angle);
+                if (i === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.fill();
+        }
+        
+        // Should we use shapes or fallback to fast rects?
+        function useShapes() {
+            const blockSize = parseInt(document.getElementById('blockSize').value);
+            return currentShapeMode !== 'squares' && blockSize >= 4;
+        }
+        
+        document.getElementById('shapeSelect').addEventListener('change', (e) => {
+            currentShapeMode = e.target.value;
+            buildLegend();
+            if (digits.length > 0) render();
+        });
+
+        // ============================================
+        // AUDIO SYSTEM
+        // ============================================
+        
+        let audioCtx = null;
+        let soundEnabled = false;
+        let lastSoundRow = -1;
+        let currentInstrument = 'plucked';
+        
+        const BASE_FREQ = 110;
+        const PENTATONIC_RATIOS = [1, 1.125, 1.25, 1.5, 1.667];
+        
+        function getFrequencyForDigit(digit) {
+            const octave = Math.floor(digit / 5);
+            const noteInOctave = digit % 5;
+            const ratio = PENTATONIC_RATIOS[noteInOctave];
+            return BASE_FREQ * ratio * Math.pow(2, octave);
+        }
+        
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+        
+        function playRowSound(rowDigits, columns) {
+            if (!soundEnabled || !audioCtx) return;
+            
+            const now = audioCtx.currentTime;
+            
+            if (columns <= 32) {
+                playMelodicRow(rowDigits, now);
+            } else if (columns <= 128) {
+                playChordRow(rowDigits, now);
+            } else {
+                playTexturalRow(rowDigits, now);
+            }
+        }
+        
+        function playMelodicRow(rowDigits, startTime) {
+            const longInstruments = ['plucked', 'piano', 'bell'];
+            const noteDuration = longInstruments.includes(currentInstrument) ? 0.4 : 0.05;
+            const noteSpacing = 0.03;
+            
+            rowDigits.forEach((digit, i) => {
+                const freq = getFrequencyForDigit(digit);
+                const time = startTime + i * noteSpacing;
+                playNote(freq, time, noteDuration, 0.15);
+            });
+        }
+        
+        function playChordRow(rowDigits, startTime) {
+            const sampleRate = Math.ceil(rowDigits.length / 16);
+            const longInstruments = ['plucked', 'piano', 'bell'];
+            const chordDuration = longInstruments.includes(currentInstrument) ? 0.6 : 0.1;
+            
+            for (let i = 0; i < rowDigits.length; i += sampleRate) {
+                const digit = rowDigits[i];
+                const freq = getFrequencyForDigit(digit);
+                const timeOffset = (i / rowDigits.length) * 0.02;
+                playNote(freq, startTime + timeOffset, chordDuration, 0.08);
+            }
+        }
+        
+        function playTexturalRow(rowDigits, startTime) {
+            const digitCounts = new Array(10).fill(0);
+            rowDigits.forEach(d => digitCounts[d]++);
+            
+            const longInstruments = ['plucked', 'piano', 'bell'];
+            const duration = longInstruments.includes(currentInstrument) ? 0.7 : 0.15;
+            digitCounts.forEach((count, digit) => {
+                if (count > 0) {
+                    const freq = getFrequencyForDigit(digit);
+                    const volume = Math.min(0.1, (count / rowDigits.length) * 0.3);
+                    playNote(freq, startTime, duration, volume);
+                }
+            });
+        }
+        
+        function playNote(frequency, startTime, duration, volume) {
+            switch (currentInstrument) {
+                case 'plucked': playPluckedString(frequency, startTime, duration, volume); break;
+                case 'piano': playPiano(frequency, startTime, duration, volume); break;
+                case 'sine': playOscillator(frequency, startTime, duration, volume, 'sine'); break;
+                case 'soft': playOscillator(frequency, startTime, duration, volume, 'triangle'); break;
+                case 'harsh': playOscillator(frequency, startTime, duration, volume, 'sawtooth'); break;
+                case 'bell': playBell(frequency, startTime, duration, volume); break;
+                default: playPluckedString(frequency, startTime, duration, volume);
+            }
+        }
+        
+        function playOscillator(frequency, startTime, duration, volume, type) {
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            oscillator.frequency.value = frequency;
+            oscillator.type = type;
+            
+            gainNode.gain.setValueAtTime(0, startTime);
+            gainNode.gain.linearRampToValueAtTime(volume, startTime + 0.01);
+            gainNode.gain.linearRampToValueAtTime(volume * 0.6, startTime + duration * 0.3);
+            gainNode.gain.linearRampToValueAtTime(0, startTime + duration);
+            
+            oscillator.start(startTime);
+            oscillator.stop(startTime + duration + 0.01);
+        }
+        
+        function playPluckedString(frequency, startTime, duration, volume) {
+            const sampleRate = audioCtx.sampleRate;
+            const samples = Math.ceil(sampleRate * Math.max(duration, 0.5));
+            const buffer = audioCtx.createBuffer(1, samples, sampleRate);
+            const data = buffer.getChannelData(0);
+            
+            const delayLength = Math.round(sampleRate / frequency);
+            const delayLine = new Float32Array(delayLength);
+            
+            for (let i = 0; i < delayLength; i++) {
+                delayLine[i] = Math.random() * 2 - 1;
+            }
+            
+            const decay = 0.996;
+            const damping = 0.5;
+            
+            let readIndex = 0;
+            for (let i = 0; i < samples; i++) {
+                const nextIndex = (readIndex + 1) % delayLength;
+                const newSample = decay * damping * (delayLine[readIndex] + delayLine[nextIndex]);
+                data[i] = delayLine[readIndex];
+                delayLine[readIndex] = newSample;
+                readIndex = nextIndex;
+            }
+            
+            const source = audioCtx.createBufferSource();
+            const gainNode = audioCtx.createGain();
+            
+            source.buffer = buffer;
+            source.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            gainNode.gain.setValueAtTime(volume * 2, startTime);
+            gainNode.gain.linearRampToValueAtTime(0, startTime + duration);
+            
+            source.start(startTime);
+            source.stop(startTime + duration + 0.1);
+        }
+        
+        function playBell(frequency, startTime, duration, volume) {
+            const carrier = audioCtx.createOscillator();
+            const carrierGain = audioCtx.createGain();
+            const modulator = audioCtx.createOscillator();
+            const modulatorGain = audioCtx.createGain();
+            
+            const modRatio = 2.4;
+            const modIndex = frequency * 1.5;
+            
+            modulator.frequency.value = frequency * modRatio;
+            modulatorGain.gain.value = modIndex;
+            carrier.frequency.value = frequency;
+            
+            modulator.connect(modulatorGain);
+            modulatorGain.connect(carrier.frequency);
+            carrier.connect(carrierGain);
+            carrierGain.connect(audioCtx.destination);
+            
+            carrierGain.gain.setValueAtTime(0, startTime);
+            carrierGain.gain.linearRampToValueAtTime(volume, startTime + 0.005);
+            carrierGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+            
+            modulatorGain.gain.setValueAtTime(modIndex, startTime);
+            modulatorGain.gain.exponentialRampToValueAtTime(modIndex * 0.1, startTime + duration * 0.5);
+            
+            carrier.start(startTime);
+            modulator.start(startTime);
+            carrier.stop(startTime + duration + 0.1);
+            modulator.stop(startTime + duration + 0.1);
+        }
+        
+        function playPiano(frequency, startTime, duration, volume) {
+            const actualDuration = Math.max(duration, 0.8);
+            const mixer = audioCtx.createGain();
+            mixer.gain.value = volume * 1.5;
+            mixer.connect(audioCtx.destination);
+            
+            const detunes = [-3, 0, 3];
+            
+            detunes.forEach((detune, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.type = 'triangle';
+                osc.frequency.value = frequency;
+                osc.detune.value = detune;
+                
+                osc.connect(gain);
+                gain.connect(mixer);
+                
+                const oscVol = i === 1 ? 0.5 : 0.3;
+                gain.gain.setValueAtTime(0, startTime);
+                gain.gain.linearRampToValueAtTime(oscVol, startTime + 0.008);
+                gain.gain.exponentialRampToValueAtTime(oscVol * 0.5, startTime + 0.1);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + actualDuration);
+                
+                osc.start(startTime);
+                osc.stop(startTime + actualDuration + 0.1);
+            });
+            
+            // Second harmonic
+            const harmonic = audioCtx.createOscillator();
+            const harmonicGain = audioCtx.createGain();
+            harmonic.type = 'sine';
+            harmonic.frequency.value = frequency * 2;
+            harmonic.connect(harmonicGain);
+            harmonicGain.connect(mixer);
+            
+            harmonicGain.gain.setValueAtTime(0, startTime);
+            harmonicGain.gain.linearRampToValueAtTime(0.15, startTime + 0.005);
+            harmonicGain.gain.exponentialRampToValueAtTime(0.001, startTime + actualDuration * 0.5);
+            
+            harmonic.start(startTime);
+            harmonic.stop(startTime + actualDuration + 0.1);
+            
+            // Hammer noise
+            const noiseLength = 0.03;
+            const noiseBuffer = audioCtx.createBuffer(1, audioCtx.sampleRate * noiseLength, audioCtx.sampleRate);
+            const noiseData = noiseBuffer.getChannelData(0);
+            
+            for (let i = 0; i < noiseData.length; i++) {
+                noiseData[i] = (Math.random() * 2 - 1) * (1 - i / noiseData.length);
+            }
+            
+            const noiseSource = audioCtx.createBufferSource();
+            const noiseGain = audioCtx.createGain();
+            const noiseFilter = audioCtx.createBiquadFilter();
+            
+            noiseSource.buffer = noiseBuffer;
+            noiseFilter.type = 'bandpass';
+            noiseFilter.frequency.value = frequency * 4;
+            noiseFilter.Q.value = 1;
+            
+            noiseSource.connect(noiseFilter);
+            noiseFilter.connect(noiseGain);
+            noiseGain.connect(mixer);
+            
+            noiseGain.gain.setValueAtTime(0.4, startTime);
+            noiseGain.gain.exponentialRampToValueAtTime(0.001, startTime + noiseLength);
+            
+            noiseSource.start(startTime);
+            noiseSource.stop(startTime + noiseLength + 0.01);
+        }
+        
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('soundBtn');
+            
+            if (soundEnabled) {
+                initAudio();
+                btn.textContent = '🔊 On';
+                btn.classList.add('active-sound');
+            } else {
+                btn.textContent = '🔇 Off';
+                btn.classList.remove('active-sound');
+            }
+        }
+        
+        document.getElementById('soundBtn').addEventListener('click', toggleSound);
+        
+        document.getElementById('instrumentSelect').addEventListener('change', (e) => {
+            currentInstrument = e.target.value;
+        });
+
+        // ============================================
+        // COLOR PALETTES
+        // ============================================
+        
+        const PALETTES = {
+            original: {
+                name: 'Original',
+                colors: [
+                    '#1a1a2e', '#16213e', '#0f3460', '#533483', '#e94560',
+                    '#f39c12', '#f1c40f', '#2ecc71', '#3498db', '#ecf0f1'
+                ]
+            },
+            neon: {
+                name: 'Neon',
+                colors: [
+                    '#ff00ff', '#00ffff', '#ff0080', '#80ff00', '#ff8000',
+                    '#0080ff', '#ffff00', '#00ff80', '#8000ff', '#ff0040'
+                ]
+            },
+            pastel: {
+                name: 'Pastels',
+                colors: [
+                    '#ffd1dc', '#ffdfba', '#ffffba', '#baffc9', '#bae1ff',
+                    '#e0bbff', '#ffb3ba', '#c9ffd1', '#d4baff', '#ffc9de'
+                ]
+            },
+            warmCool: {
+                name: 'Warm→Cool',
+                colors: [
+                    '#ffffff', '#fffacd', '#ffd700', '#ffa500', '#ff6347',
+                    '#20b2aa', '#008b8b', '#4682b4', '#191970', '#000000'
+                ]
+            },
+            primeEven: {
+                name: 'Primes & Evens',
+                colors: [
+                    '#ff0000', '#000000', '#0000ff', '#000000', '#ffff00',
+                    '#000000', '#ff8000', '#000000', '#00ff00', '#8000ff'
+                ]
+            },
+            evenOdd: {
+                name: 'Evens & Odds',
+                colors: [
+                    '#00cc00', '#9932cc', '#00cc00', '#9932cc', '#00cc00',
+                    '#9932cc', '#00cc00', '#9932cc', '#00cc00', '#9932cc'
+                ]
+            }
+        };
+        
+        let currentPalette = 'original';
+        
+        function getColors() {
+            return PALETTES[currentPalette].colors;
+        }
+
+        // ============================================
+        // CANVAS & STATE
+        // ============================================
+        
+        const canvas = document.getElementById('primeCanvas');
+        const ctx = canvas.getContext('2d');
+        const canvasContainer = document.getElementById('canvas-container');
+        
+        let digits = [];
+        let scrollOffset = 0;
+        let isRunning = false;
+        let animationId = null;
+        let lastTime = 0;
+        
+        // ============================================
+        // LEGEND
+        // ============================================
+        
+        function buildLegend() {
+            const legend = document.getElementById('legend');
+            const colors = getColors();
+            
+            if (useShapes() || currentShapeMode === 'shapes' || currentShapeMode === 'primeComposite') {
+                // Draw shapes in mini canvases
+                legend.innerHTML = '';
+                for (let i = 0; i < 10; i++) {
+                    const row = document.createElement('div');
+                    row.className = 'legend-row';
+                    
+                    const miniCanvas = document.createElement('canvas');
+                    miniCanvas.width = 16;
+                    miniCanvas.height = 16;
+                    miniCanvas.className = 'legend-canvas';
+                    const mctx = miniCanvas.getContext('2d');
+                    
+                    const shape = getShapeForDigit(i);
+                    drawShape(mctx, 8, 8, 14, shape, colors[i]);
+                    
+                    row.appendChild(miniCanvas);
+                    row.appendChild(document.createTextNode(`${i} ${SHAPE_NAMES[i]}`));
+                    legend.appendChild(row);
+                }
+            } else {
+                legend.innerHTML = colors.map((color, i) => 
+                    `<div class="legend-row"><span class="legend-shape" style="background:${color}"></span>${i}</div>`
+                ).join('');
+            }
+        }
+        buildLegend();
+        
+        document.getElementById('paletteSelect').addEventListener('change', (e) => {
+            currentPalette = e.target.value;
+            buildLegend();
+            if (digits.length > 0) render();
+        });
+        
+        // ============================================
+        // CANVAS RESIZE
+        // ============================================
+        
+        function resizeCanvas() {
+            canvas.width = canvasContainer.clientWidth;
+            canvas.height = canvasContainer.clientHeight;
+            if (digits.length > 0) render();
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        
+        // ============================================
+        // MERSENNE CALCULATION
+        // ============================================
+        
+        function calculateMersenne(exponent) {
+            const loading = document.getElementById('loading');
+            loading.style.display = 'block';
+            loading.textContent = `Calculating 2^${exponent} − 1...`;
+            
+            return new Promise(resolve => {
+                setTimeout(() => {
+                    const start = performance.now();
+                    const prime = (2n ** BigInt(exponent)) - 1n;
+                    const digitString = prime.toString();
+                    const elapsed = ((performance.now() - start) / 1000).toFixed(2);
+                    
+                    loading.textContent = `${digitString.length.toLocaleString()} digits in ${elapsed}s`;
+                    
+                    setTimeout(() => {
+                        loading.style.display = 'none';
+                        resolve(digitString.split('').map(Number));
+                    }, 500);
+                }, 50);
+            });
+        }
+        
+        // ============================================
+        // RENDER
+        // ============================================
+        
+        // Playhead position: fraction of screen height (0 = top, 0.5 = middle, 1 = bottom)
+        const PLAYHEAD_POSITION = 0.35; // Slightly above center feels natural
+        
+        function render() {
+            const blockSize = parseInt(document.getElementById('blockSize').value);
+            const columns = parseInt(document.getElementById('columns').value);
+            
+            ctx.fillStyle = '#0a0a0f';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            if (digits.length === 0) return;
+            
+            const totalRows = Math.ceil(digits.length / columns);
+            const totalHeight = totalRows * blockSize;
+            const gridWidth = columns * blockSize;
+            const startX = (canvas.width - gridWidth) / 2;
+            const colors = getColors();
+            const shapesActive = useShapes();
+            
+            // Playhead offset: how far down the screen the "current" row appears
+            const playheadOffsetPx = canvas.height * PLAYHEAD_POSITION;
+            
+            const playheadRow = Math.floor(scrollOffset / blockSize);
+            
+            for (let row = 0; row < totalRows; row++) {
+                // Row position: offset by playhead position
+                // At scrollOffset 0, row 0 appears at playheadOffsetPx from top
+                // As scrollOffset increases, rows move up
+                const y = (row * blockSize) - scrollOffset + playheadOffsetPx;
+                
+                if (y > canvas.height || y + blockSize < 0) continue;
+                
+                for (let col = 0; col < columns; col++) {
+                    const digitIndex = row * columns + col;
+                    if (digitIndex >= digits.length) break;
+                    
+                    const digit = digits[digitIndex];
+                    const x = startX + col * blockSize;
+                    
+                    if (shapesActive) {
+                        const shape = getShapeForDigit(digit);
+                        const cx = x + blockSize / 2;
+                        const cy = y + blockSize / 2;
+                        drawShape(ctx, cx, cy, blockSize, shape, colors[digit]);
+                    } else {
+                        ctx.fillStyle = colors[digit];
+                        ctx.fillRect(x, y, blockSize, blockSize);
+                    }
+                }
+                
+                // Playhead highlight
+                if (soundEnabled && row === playheadRow && row < totalRows) {
+                    ctx.strokeStyle = '#fff';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(startX - 2, y - 1, gridWidth + 4, blockSize + 2);
+                    ctx.shadowColor = '#fff';
+                    ctx.shadowBlur = 10;
+                    ctx.strokeRect(startX - 2, y - 1, gridWidth + 4, blockSize + 2);
+                    ctx.shadowBlur = 0;
+                }
+            }
+            
+            // Draw subtle playhead position indicator (fixed scanner line)
+            ctx.strokeStyle = 'rgba(68, 170, 136, 0.3)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, playheadOffsetPx);
+            ctx.lineTo(canvas.width, playheadOffsetPx);
+            ctx.stroke();
+            
+            // Progress - use playhead-adjusted maxScroll for accurate completion
+            const maxScroll = totalHeight + playheadOffsetPx;
+            const progress = maxScroll > 0 ? Math.min(100, (scrollOffset / maxScroll) * 100) : 100;
+            document.getElementById('progress-bar').style.width = `${Math.max(0, progress)}%`;
+            
+            const currentDigit = Math.min(digits.length - 1, Math.floor(scrollOffset / blockSize) * columns);
+            document.getElementById('stats').textContent = 
+                `${currentDigit.toLocaleString()} / ${digits.length.toLocaleString()} · ${progress.toFixed(1)}%`;
+        }
+        
+        // ============================================
+        // ANIMATION
+        // ============================================
+        
+        function animate(timestamp) {
+            if (!isRunning) return;
+            
+            const speed = parseInt(document.getElementById('speed').value);
+            const blockSize = parseInt(document.getElementById('blockSize').value);
+            const columns = parseInt(document.getElementById('columns').value);
+            
+            const totalRows = Math.ceil(digits.length / columns);
+            const totalHeight = totalRows * blockSize;
+            // Need extra scroll to push last row past the playhead position
+            const playheadOffsetPx = canvas.height * PLAYHEAD_POSITION;
+            const maxScroll = totalHeight + playheadOffsetPx;
+            
+            if (lastTime === 0) lastTime = timestamp;
+            const delta = (timestamp - lastTime) / 1000;
+            lastTime = timestamp;
+            
+            const prevRow = Math.floor(scrollOffset / blockSize);
+            scrollOffset += speed * delta;
+            const currentRow = Math.floor(scrollOffset / blockSize);
+            
+            // Sound
+            if (soundEnabled && currentRow > lastSoundRow && currentRow < totalRows) {
+                const rowStart = currentRow * columns;
+                const rowEnd = Math.min(rowStart + columns, digits.length);
+                const rowDigits = digits.slice(rowStart, rowEnd);
+                if (rowDigits.length > 0) {
+                    playRowSound(rowDigits, columns);
+                }
+                lastSoundRow = currentRow;
+            }
+            
+            if (scrollOffset >= maxScroll) {
+                scrollOffset = maxScroll;
+                isRunning = false;
+                document.getElementById('pauseBtn').textContent = 'Done';
+            }
+            
+            render();
+            
+            if (isRunning) {
+                animationId = requestAnimationFrame(animate);
+            }
+        }
+        
+        // ============================================
+        // CONTROLS
+        // ============================================
+        
+        document.getElementById('startBtn').addEventListener('click', async () => {
+            const exponent = parseInt(document.getElementById('primeSelect').value);
+            
+            document.getElementById('startBtn').disabled = true;
+            digits = await calculateMersenne(exponent);
+            
+            scrollOffset = 0;
+            lastTime = 0;
+            lastSoundRow = -1;
+            isRunning = true;
+            
+            document.getElementById('startBtn').disabled = false;
+            document.getElementById('pauseBtn').disabled = false;
+            document.getElementById('pauseBtn').textContent = 'Pause';
+            document.getElementById('soundBtn').disabled = false;
+            document.getElementById('exportBtn').disabled = false;
+            
+            render();
+            animationId = requestAnimationFrame(animate);
+        });
+        
+        document.getElementById('pauseBtn').addEventListener('click', () => {
+            if (isRunning) {
+                isRunning = false;
+                cancelAnimationFrame(animationId);
+                document.getElementById('pauseBtn').textContent = 'Resume';
+            } else {
+                isRunning = true;
+                lastTime = 0;
+                document.getElementById('pauseBtn').textContent = 'Pause';
+                animationId = requestAnimationFrame(animate);
+            }
+        });
+        
+        // Mouse wheel scroll
+        canvasContainer.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            if (digits.length === 0) return;
+            
+            const blockSize = parseInt(document.getElementById('blockSize').value);
+            const columns = parseInt(document.getElementById('columns').value);
+            const totalRows = Math.ceil(digits.length / columns);
+            const totalHeight = totalRows * blockSize;
+            const playheadOffsetPx = canvas.height * PLAYHEAD_POSITION;
+            const maxScroll = totalHeight + playheadOffsetPx;
+            
+            scrollOffset = Math.max(0, Math.min(maxScroll, scrollOffset + e.deltaY));
+            render();
+        });
+        
+        // Export PNG
+        document.getElementById('exportBtn').addEventListener('click', () => {
+            if (digits.length === 0) return;
+            
+            const blockSize = parseInt(document.getElementById('blockSize').value);
+            const columns = parseInt(document.getElementById('columns').value);
+            const totalRows = Math.ceil(digits.length / columns);
+            
+            const imgWidth = columns * blockSize;
+            const imgHeight = totalRows * blockSize;
+            
+            const maxDimension = 16384;
+            const maxPixels = 268435456;
+            
+            if (imgWidth > maxDimension || imgHeight > maxDimension) {
+                alert(`Image too large: ${imgWidth}×${imgHeight}px exceeds browser limit of ${maxDimension}px per side.`);
+                return;
+            }
+            
+            if (imgWidth * imgHeight > maxPixels) {
+                alert(`Image too large: ${(imgWidth * imgHeight / 1000000).toFixed(1)}M pixels exceeds 268M pixel limit.`);
+                return;
+            }
+            
+            const exportCanvas = document.createElement('canvas');
+            exportCanvas.width = imgWidth;
+            exportCanvas.height = imgHeight;
+            const exportCtx = exportCanvas.getContext('2d');
+            
+            exportCtx.fillStyle = '#0a0a0f';
+            exportCtx.fillRect(0, 0, imgWidth, imgHeight);
+            
+            const colors = getColors();
+            const shapesActive = useShapes();
+            
+            for (let row = 0; row < totalRows; row++) {
+                for (let col = 0; col < columns; col++) {
+                    const digitIndex = row * columns + col;
+                    if (digitIndex >= digits.length) break;
+                    
+                    const digit = digits[digitIndex];
+                    const x = col * blockSize;
+                    const y = row * blockSize;
+                    
+                    if (shapesActive) {
+                        const shape = getShapeForDigit(digit);
+                        drawShape(exportCtx, x + blockSize / 2, y + blockSize / 2, blockSize, shape, colors[digit]);
+                    } else {
+                        exportCtx.fillStyle = colors[digit];
+                        exportCtx.fillRect(x, y, blockSize, blockSize);
+                    }
+                }
+            }
+            
+            const primeSelect = document.getElementById('primeSelect');
+            const primeName = primeSelect.options[primeSelect.selectedIndex].text.split(':')[0];
+            const paletteName = document.getElementById('paletteSelect').value;
+            
+            const link = document.createElement('a');
+            link.download = `${primeName}_${paletteName}_${currentShapeMode}_${columns}col_${blockSize}px.png`;
+            link.href = exportCanvas.toDataURL('image/png');
+            link.click();
+        });
+        
+        // ============================================
+        // PRESET SYSTEM
+        // ============================================
+        
+        function loadPreset(opts) {
+            // Set all controls
+            if (opts.prime) document.getElementById('primeSelect').value = opts.prime;
+            if (opts.columns) document.getElementById('columns').value = opts.columns;
+            if (opts.blockSize) document.getElementById('blockSize').value = opts.blockSize;
+            if (opts.speed) document.getElementById('speed').value = opts.speed;
+            
+            if (opts.palette) {
+                document.getElementById('paletteSelect').value = opts.palette;
+                currentPalette = opts.palette;
+            }
+            if (opts.instrument) {
+                document.getElementById('instrumentSelect').value = opts.instrument;
+                currentInstrument = opts.instrument;
+            }
+            if (opts.shape) {
+                document.getElementById('shapeSelect').value = opts.shape;
+                currentShapeMode = opts.shape;
+            }
+            
+            // Enable sound by default for presets
+            if (!soundEnabled) {
+                toggleSound();
+            }
+            
+            buildLegend();
+            
+            // Trigger generate
+            document.getElementById('startBtn').click();
+        }
+        
+        // ============================================
+        // INITIAL STATE
+        // ============================================
+        
+        ctx.fillStyle = '#0a0a0f';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#333';
+        ctx.font = '13px JetBrains Mono, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('Select a prime or click a preset in the README →', canvas.width / 2, canvas.height / 2);
+        ctx.fillText('← if you see the panel on the left', canvas.width / 2, canvas.height / 2 + 20);
+    </script>
+</body>
+</html>

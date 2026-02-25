@@ -1,17 +1,103 @@
 ---
 layout: full-width
-title: blog
-# Note that this index page uses a full-width layout!
+title: Home
 ---
 
-  <h1 class="content-listing-header sans">Articles</h1>
-  <ul class="content-listing ">
-    {% for post in site.posts %}      
+<div class="landing-page">
+
+  <!-- Introduction -->
+  <section class="intro-section">
+    <h1 class="page-title">Randall Bennington</h1>
+
+    <p class="lead-paragraph">Randall Bennington is an economist and researcher who models how ideas move through populations—and what happens when new technologies collide with old beliefs.</p>
+
+    <p>With a graduate degree in economics from Cardiff and fifteen years analyzing cultural diffusion patterns, his work spans an unusual range: from Paleolithic ceramic innovation to contemporary AI adoption, from ancient creation myths to modern institutional breakdown. Before developing trust-network simulations and deep-time cultural analysis, he spent years inside New York's fashion and media world, contributing to <em>Vogue</em>, <em>GQ</em>, and <em>The New Yorker</em>. That immersion taught him how narratives actually function—not as decoration, but as coordination mechanisms that make collective action possible.</p>
+
+    <p>That insight drives his current book on how humans will coordinate belief in a world where silicon minds increasingly shape our reality. The frontier isn't technological capability. It's whether we can still trust anything we see.</p>
+  </section>
+
+  <!-- Newsletter Signup -->
+  <section class="newsletter-section">
+    <h2>Subscribe to Trust in Society</h2>
+    <p>Get new essays on trust, AI, and cultural patterns delivered to your inbox.</p>
+    <iframe src="https://trustinsociety.substack.com/embed" width="480" height="150" style="border:1px solid #EEE; background:white;" frameborder="0" scrolling="no"></iframe>
+  </section>
+
+  <!-- What I Write About -->
+  <section class="topics-section">
+    <h2>What I Write About</h2>
+
+    <div class="topic-grid">
+
+      <div class="topic-card">
+        <h3><a href="{{ '/category/trust-society-ai' | prepend: site.baseurl }}">Trust, Society & AI</a></h3>
+        <p>I write about how trust forms, erodes, and collapses—from Paleolithic kin groups to digital-era crowds. My current project examines how humans will adapt to a world where more of our information, stories, and meaning-structures are created by AI.</p>
+        <a href="{{ '/category/trust-society-ai' | prepend: site.baseurl }}" class="read-more">Explore →</a>
+      </div>
+
+      <div class="topic-card">
+        <h3><a href="{{ '/category/simulation-models' | prepend: site.baseurl }}">Simulation & Model-Building</a></h3>
+        <p>I build computational tools to model trust-networks, belief propagation, and betrayal cascades. EthosSim is my experimental lab for exploring how stories, incentives, and social roles shape group behavior—across families, cultures, corporations, and AI systems.</p>
+        <a href="{{ '/category/simulation-models' | prepend: site.baseurl }}" class="read-more">Explore →</a>
+      </div>
+
+      <div class="topic-card">
+        <h3><a href="{{ '/category/myths-narratives' | prepend: site.baseurl }}">Myths, Stories & Narrative Pattern</a></h3>
+        <p>I study the deep structures of stories: why cultures split between clay-creation vs. cosmic-egg, why Maui has charisma vs Radagast has charm, and why the moral geometry of <em>12 Angry Men</em> is the opposite of <em>The Thing</em>. My focus is how myths encode trust, fear, authority, and cooperation—and how those patterns still govern modern life.</p>
+        <a href="{{ '/category/myths-narratives' | prepend: site.baseurl }}" class="read-more">Explore →</a>
+      </div>
+
+      <div class="topic-card">
+        <h3><a href="{{ '/category/media-culture' | prepend: site.baseurl }}">The Culture of Media and Advertising</a></h3>
+        <p>Years in fashion and culture taught me how people signal identity, belonging, hierarchy, and aspiration. I still write about archetypes, aesthetics, and the social scripts we perform—whether that's male social types or the weird semiotics of modern full-faith-in-numbers culture.</p>
+        <a href="{{ '/category/media-culture' | prepend: site.baseurl }}" class="read-more">Explore →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Featured Writing -->
+  <section class="featured-section">
+    <h2>Featured Writing</h2>
+
+    <ul class="featured-posts">
+      {% assign featured_slugs = "beyond-the-order-of-love-how-tragedy,the-taste-of-artificial-attention,lying-eyes,im-just-a-guy-said-the-stag-to-the" | split: "," %}
+      {% for post in site.posts %}
+        {% for slug in featured_slugs %}
+          {% if post.url contains slug %}
+            <li class="featured-post">
+              <a href="{{ post.url | prepend: site.baseurl }}">
+                <h3>{{ post.title }}</h3>
+                {% if post.subtitle %}
+                  <p class="subtitle">{{ post.subtitle }}</p>
+                {% endif %}
+                <p class="excerpt">{{ post.content | strip_html | truncatewords: 30 }}</p>
+                <span class="read-more-link">Read →</span>
+              </a>
+            </li>
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+    </ul>
+  </section>
+
+  <!-- Recent Articles -->
+  <section class="recent-section">
+    <h2>Recent Articles</h2>
+    <ul class="content-listing">
+      {% for post in site.posts limit:8 %}
         <li class="listing">
-          <hr class="slender">
-          <a href="{{ post.url | prepend: site.baseurl }}"><h3 class="contrast">{{ post.title }}</h3></a>
-          <br><span class="smaller">{{ post.date | date: "%B %-d, %Y" }}</span>  <br/>
-          <div>{{ post.excerpt }}</div> 
+          <a href="{{ post.url | prepend: site.baseurl }}">
+            <h4>{{ post.title }}</h4>
+            {% if post.subtitle %}
+              <p class="subtitle-small">{{ post.subtitle }}</p>
+            {% endif %}
+          </a>
+          <span class="date">{{ post.date | date: "%B %-d, %Y" }}</span>
         </li>
-    {% endfor %}
-  </ul>
+      {% endfor %}
+    </ul>
+    <p class="view-all"><a href="{{ '/archive' | prepend: site.baseurl }}">View all articles →</a></p>
+  </section>
+
+</div>

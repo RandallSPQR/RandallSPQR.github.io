@@ -7,10 +7,15 @@ $body-font: ETBembo, "Chronicle Text G2", Palatino, "Palatino Linotype", "Palati
 $sans-font: "Gill Sans", "Gill Sans MT", "Gotham Narrow", "Lato", Calibri, sans-serif;
 $code-font: Consolas, "Liberation Mono", Menlo, Courier, monospace;
 $url-font: "Lucida Console", "Lucida Sans Typewriter", Monaco, "Bitstream Vera Sans Mono", monospace;
-$text-color: #111;
-$bg-color: #fffff8;
-$contrast-color: #a00000;
-$border-color: #333333;
+
+/* Color variables now reference CSS custom properties from _themes.scss
+ * This allows runtime theme switching while maintaining backward compatibility
+ */
+$text-color: var(--color-text);
+$bg-color: var(--color-bg);
+$contrast-color: var(--color-accent);
+$border-color: var(--color-border);
+$border-color-light: var(--color-border-light);
 $link-style: underline; // choices are 'color' or 'underline'. Color option styles links with $contrast-color set above
 
 

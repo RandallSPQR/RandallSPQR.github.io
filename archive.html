@@ -1,0 +1,23 @@
+---
+layout: full-width
+title: Archive
+nav_exclude: true
+---
+
+<h1 class="content-listing-header sans">All Articles</h1>
+
+<ul class="content-listing">
+  {% for post in site.posts %}
+    <li class="listing">
+      <hr class="slender">
+      <a href="{{ post.url | prepend: site.baseurl }}">
+        <h3 class="contrast">{{ post.title }}</h3>
+      </a>
+      {% if post.subtitle %}
+        <p class="subtitle"><em>{{ post.subtitle }}</em></p>
+      {% endif %}
+      <br><span class="smaller">{{ post.date | date: "%B %-d, %Y" }}</span>
+      <div>{{ post.content | strip_html | remove: '![' | remove: '](' | truncatewords: 50 }}</div>
+    </li>
+  {% endfor %}
+</ul>
