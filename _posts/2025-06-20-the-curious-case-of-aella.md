@@ -21,7 +21,7 @@ However, even after all that, I’ve still seen her name 50x over the past week,
 
 Now, let me be fair to Aella. I do not hate her. She has every right to speak and be heard. I wish no ill upon her. For certain niche communities, I’m sure she brings a valuable perspective. I _actually_ believe in libertarianism, and we agree on that point of view. I do not oppose her content per se, which has been the main subject of the intentionally hurtful and flat-out nasty opprobrium directed towards her.
 
-**My problem with Aella is that she is too fucking good at social media and she has the skewing effect of an extreme outlier amplified by a repetitive algorithm{% sidenote 'sn-1' 'See original for footnote content' %}.**
+**My problem with Aella is that she is too fucking good at social media and she has the skewing effect of an extreme outlier amplified by a repetitive algorithm{% sidenote 'sn-1' "Side Note of Self Awareness - Am I jealous of this social media talent? _Hell yeah, I am_." %}.**
 
 It is perhaps more fitting for her than for anyone else in the world that _Aella’s greatest virtue is her greatest vice_. She is so good at social media that she regularly escapes containment and, in doing so, has become unblockable and immutable.
 
@@ -70,7 +70,3 @@ What makes Aella such a curious case is that I don’t think she has done anythi
 I don’t have a solution, only a restaurant napkin illustration of someone I find to be a most curious case indeed.
 
 [![](https://substack-post-media.s3.amazonaws.com/public/images/170410a5-9342-4de7-a109-01ab77ac34d4_990x1320.png)](https://substackcdn.com/image/fetch/$s_!ymKd!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F170410a5-9342-4de7-a109-01ab77ac34d4_990x1320.png)
-
-[1](#footnote-anchor-1)
-
-Side Note of Self Awareness - Am I jealous of this social media talent? _Hell yeah, I am_.

@@ -25,7 +25,7 @@ Men were the topic of the day when Barry first wrote his piece, and 30years late
 
 “Everyone wants to be Cary Grant. Even I want to be Cary Grant. I pretended to be somebody I wanted to be until finally I became that person. Or he became me. Or we met at some point." - Carry Grant
 
-Guys, like the self-professed Guy  , hear that word Men and think ‘Whoa dude, too much pressure’ like Tweek from SouthPark. Guy’s, according to Barry, don’t spend alot of time pondering their innermost feelings because that is the scary place, you might discover something that you tried really hard to bury. It’s not that they are afraid of skeletons in the closet, it’s that they are afraid of closets. It’s much easier to just pick the clothes on top, and pretend that they _didn’t attend_ that Nickleback concert that the bottom T-shirt would force them to relive. While men will seek to be “The Best” — whatever that means — guys will instead take pride in pointless challenges. Like being the fastest person…. In your office of 30 and 40 year olds. Or your standing in *Fantasy Sports{% sidenote 'sn-1' 'See original for footnote content' %}*. But guy’s have the benefit of being really into ‘neat stuff’. As Barry would describe it: the Men went to the Moon, but the Guys built the Rocket.
+Guys, like the self-professed Guy  , hear that word Men and think ‘Whoa dude, too much pressure’ like Tweek from SouthPark. Guy’s, according to Barry, don’t spend alot of time pondering their innermost feelings because that is the scary place, you might discover something that you tried really hard to bury. It’s not that they are afraid of skeletons in the closet, it’s that they are afraid of closets. It’s much easier to just pick the clothes on top, and pretend that they _didn’t attend_ that Nickleback concert that the bottom T-shirt would force them to relive. While men will seek to be “The Best” — whatever that means — guys will instead take pride in pointless challenges. Like being the fastest person…. In your office of 30 and 40 year olds. Or your standing in *Fantasy Sports{% sidenote 'sn-1' "Only a Guy would give a fat-rats-ass about a made up front-office simulator." %}*. But guy’s have the benefit of being really into ‘neat stuff’. As Barry would describe it: the Men went to the Moon, but the Guys built the Rocket.
 
 The key difference between guys and men can best be gauged by how a person responds to the question: How Old do You Feel?
 
@@ -33,7 +33,7 @@ The key difference between guys and men can best be gauged by how a person respo
 
   * I feel like I’m <25 are guys.
 
-Guys, to their credit, retain that childlike curiosity that lets them and the other guys build a fort capable of traveling to the moon. But don’t ask Guys to take the ride because that is even scarier than the back of the closet where the feelings hide. Men, to their credit, are driven by feelings and are so afraid of fear that they will irrationally run towards the very things that we are all afraid of, like the lonely void of space or into the fire and in the direction of the bullets. Men won’t talk about these feelings unless it’s to Dr Melfi, or in the form of a song like [Metallica](https://www.youtube.com/watch?v=WM8bTdBs-cw) or [Tom Waits](https://www.youtube.com/watch?v=FpPk4pqzL2A){% sidenote 'sn-2' 'See original for footnote content' %}. But the guys simply don’t have those feelings, and if they do, they punch them in line with a joke. An often misunderstood point is that _only Men are allowed to cry_ , Guys are not. The most manly men in the world will bawl like babies at times, just look at the [end of the Super Bowl ](https://www.youtube.com/watch?v=izONLmgbqTg)or hang out late at the VFW. When a guy cries, it’s a character break: “You take things too seriously”.
+Guys, to their credit, retain that childlike curiosity that lets them and the other guys build a fort capable of traveling to the moon. But don’t ask Guys to take the ride because that is even scarier than the back of the closet where the feelings hide. Men, to their credit, are driven by feelings and are so afraid of fear that they will irrationally run towards the very things that we are all afraid of, like the lonely void of space or into the fire and in the direction of the bullets. Men won’t talk about these feelings unless it’s to Dr Melfi, or in the form of a song like [Metallica](https://www.youtube.com/watch?v=WM8bTdBs-cw) or [Tom Waits](https://www.youtube.com/watch?v=FpPk4pqzL2A){% sidenote 'sn-2' "“They all went to heaven in a little row boat” - Tom Waits" %}. But the guys simply don’t have those feelings, and if they do, they punch them in line with a joke. An often misunderstood point is that _only Men are allowed to cry_ , Guys are not. The most manly men in the world will bawl like babies at times, just look at the [end of the Super Bowl ](https://www.youtube.com/watch?v=izONLmgbqTg)or hang out late at the VFW. When a guy cries, it’s a character break: “You take things too seriously”.
 
 While Barry doesn’t state it, the biggest difference between Guys and Men is - do you want to fit in (Guys) or do you want to stand out (Men). But standout or fit in with who?
 
@@ -127,7 +127,7 @@ The edge cases illustrate the point even more:
 
 **Andy Warhol** : The assumption is that he is a Performer, maybe even on the Goofball line. But Andy Warhol took himself very seriously, and he played the art market like a commodities trader. His playful productions are betrayed by the fact that he ran a Factory. About which he famously said, "I want to be a machine” and "making money is art”. In the end, like Picasso, Warhol was an Alpha.
 
-My point is the forever relevant - know thyself. But it’s harder to know “Who you are” than it is to know “Who you are Not.” So think about what you can't do, and that will give you an idea of what you are. Remember the clown can be sad, the warrior is a poet, the bro can propose. But if you ever feel like the Steve Buchimi Meme{% sidenote 'sn-3' 'See original for footnote content' %}, just remember that there is always a place you can all meet.
+My point is the forever relevant - know thyself. But it’s harder to know “Who you are” than it is to know “Who you are Not.” So think about what you can't do, and that will give you an idea of what you are. Remember the clown can be sad, the warrior is a poet, the bro can propose. But if you ever feel like the Steve Buchimi Meme{% sidenote 'sn-3' "Me personally, I have always felt 30 years old, and yes I do like my trophies, but the mere fact that I am writing on Substack could be evidence that I’m squarely in the Performer camp. And yeah, I’m not a Bro." %}, just remember that there is always a place you can all meet.
 
 # Addendum: The gay convexity principle
 
@@ -162,15 +162,3 @@ As the late-but-great Twitter poster Swann Marcus (May his walk never end) point
 What to do about this? I don’t fucking know my brothers, I just drew an overly complex map as an April Fools joke. But at least you can know the terrain.
 
 [![](https://substack-post-media.s3.amazonaws.com/public/images/c2e5e303-9479-41ab-aecb-2bd6910fd8e7_680x552.png)](https://substackcdn.com/image/fetch/$s_!aKfh!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc2e5e303-9479-41ab-aecb-2bd6910fd8e7_680x552.png)
-
-[1](#footnote-anchor-1)
-
-Only a Guy would give a fat-rats-ass about a made up front-office simulator.
-
-[2](#footnote-anchor-2)
-
-“They all went to heaven in a little row boat” - Tom Waits
-
-[3](#footnote-anchor-3)
-
-Me personally, I have always felt 30 years old, and yes I do like my trophies, but the mere fact that I am writing on Substack could be evidence that I’m squarely in the Performer camp. And yeah, I’m not a Bro.

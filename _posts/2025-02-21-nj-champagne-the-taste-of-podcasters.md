@@ -8,11 +8,11 @@ subtitle: "On Bubbles, Bullshit, and Vivi Al Dente "
 
 [![Renault Winery Champagne Bottle,Route 9,New Gretna,Burlington  County,NJ,HABS | eBay](https://substack-post-media.s3.amazonaws.com/public/images/cd36c87f-6798-472f-9aa1-8c673fc09993_462x640.jpeg)](https://substackcdn.com/image/fetch/$s_!MxKj!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fcd36c87f-6798-472f-9aa1-8c673fc09993_462x640.jpeg)**Renault Winery Champagne Bottle, Route 9, Burlington County, NJ**
 
-<p class="dropcap">The Champagne region is a terrible place to make wine because the summer and winter seasons are so drastically different, it makes the fermentation process uneven, which is why you get those bubbles. Contrary to popular belief Dom Perignon did not invent champagne; he figured out how to ‘keep the devil in the bottle’ without it exploding. In fact, the finest champagne ever made came from another explosive mistake. People say the greatest champagne ever made came in 1914, 1915, and 1917 - vintages born in vineyards regularly shelled by German artillery.{% sidenote 'sn-1' 'See original for footnote content' %}
+<p class="dropcap">The Champagne region is a terrible place to make wine because the summer and winter seasons are so drastically different, it makes the fermentation process uneven, which is why you get those bubbles. Contrary to popular belief Dom Perignon did not invent champagne; he figured out how to ‘keep the devil in the bottle’ without it exploding. In fact, the finest champagne ever made came from another explosive mistake. People say the greatest champagne ever made came in 1914, 1915, and 1917 - vintages born in vineyards regularly shelled by German artillery.{% sidenote 'sn-1' "https://www.amazon.com/Drink-Cultural-History-Iain-Gately/dp/1592404642" %}
 
 Champagne is the product of refined chaos.
 
-A few decades earlier in America, Tocqueville discovered a different kind of champagne - a New Jersey concoction of honey, brandy, and fermented turnip juice, rebottled in authentic French Champagne bottles. Tocqueville reported, with some surprise, that it made a convincing substitute. At least to those who had never tasted the genuine article.{% sidenote 'sn-2' 'See original for footnote content' %}
+A few decades earlier in America, Tocqueville discovered a different kind of champagne - a New Jersey concoction of honey, brandy, and fermented turnip juice, rebottled in authentic French Champagne bottles. Tocqueville reported, with some surprise, that it made a convincing substitute. At least to those who had never tasted the genuine article.{% sidenote 'sn-2' "https://www.thegreatcourses.com/courses/food-a-cultural-culinary-history" %}
 
 These two champagnes tell us something about how we develop taste and knowledge. One emerged from the messiness of organic reality, the other from crafted simulation. [Last time I wrote](https://trustinsociety.substack.com/p/the-taste-of-artificial-attention?r=7jaaq) about how fast-fashion social media attention was giving way to a long-form style of attention more like Style and Tastes and how AI will accelerate that change. I think this will be good – of course, I would – I write on Substack, and I listen to a ton of podcasts: Infinite Loops, Chris Williamson, Prof G, Tyler Cowen, Rick Rubin, WhatADay, Odd Lots, ect. These voices are the constant companions of my curated culture.
 
@@ -46,7 +46,7 @@ I trust my judgment; I would recommend all of those podcasts and hosts to anyone
 
 # From Podcast Radio to AI Broadcasting
 
-Good Alexander{% sidenote 'sn-3' 'See original for footnote content' %} explains how the long-form attention of podcasts has a critical failure mode. Citing Huberman, Tim Ferris, and Chris Williamson as examples, [Good describes their content](https://x.com/goodalexander/status/1891125439596249444) as:
+Good Alexander{% sidenote 'sn-3' "Notably, Good Alexander wrote the OG BlueSkyDeck, and OH BOY does he share my opinion of that place, like WTF?" %} explains how the long-form attention of podcasts has a critical failure mode. Citing Huberman, Tim Ferris, and Chris Williamson as examples, [Good describes their content](https://x.com/goodalexander/status/1891125439596249444) as:
 
 > “multi-hour-long conversations between characters who do not actually create any of their own thoughts; they are filters for other people’s thoughts. That could be academic literature, the “peak performance” of top athletes, and the reason for that is there is no accountability for that type of content. In other words, it’s very easy to find an academic study about this than it is to do something about it yourself. These people are amalgamations of other people’s thoughts. Huberman puts it even more succinctly: he is bringing information off the internet and putting it on the internet. That is, at a basic level, what he is doing. Eventually, they create so much content that they themselves become the content. And you begin to see interviews where it’s Lex Friedman and Andrew Huberman, and instead of their being many sources of truth, eventually Huberman becomes the source of truth. It is presumed that he, having read all these academic studies, now has the requisite knowledge to make health decisions, and then his view is final. There is an interesting and concrete example of this failure. Huberman became famous for saying you can not consume coffee in the morning. This was based on an aggregation of studies which he then asserted, but then a study came out that said maybe it wasn’t true, but Andrew keeps on saying it because he’s committed to the consistency trap. What this points to at a larger level is a recycling of creativity and fact in society.
 
@@ -151,15 +151,3 @@ All of them developed their tastes in the same way - _Vivi Al Dente_. If you wan
 Taste is the refined texture of chaos. You can’t teach it, because it emerges from experience and feedback from those who have shared that experience.
 
 The only way to know what is lead and what is gold, what is good and what is bad, what is from France and what is from New Jersey, what is true and what is not is to trust yourself to try it, bite into it and taste it.
-
-[1](#footnote-anchor-1)
-
-https://www.amazon.com/Drink-Cultural-History-Iain-Gately/dp/1592404642
-
-[2](#footnote-anchor-2)
-
-https://www.thegreatcourses.com/courses/food-a-cultural-culinary-history 
-
-[3](#footnote-anchor-3)
-
-Notably, Good Alexander wrote the OG BlueSkyDeck, and OH BOY does he share my opinion of that place, like WTF?
