@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World War Meme: The Turkish Skirmish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work, graphics-desk: a finding, then the whole episode drawn at true time scale
+   IDEA   a night seismograph of a flame war: one lane per national bloc, flagged the way X users flag their bios
+   PICTURE full-width canvas of 16 bloc lanes, dots by time x views, arcs to the post answered, pennants on 1M+ posts
+   COLOUR night ground #12110f in both themes; Turkish-flag red for pro-Turkey, PRC-star gold for pro-China, warm grays
+   TYPE   EB Garamond for titles, labels and notes; system sans for ticks and tooltips
+   LAYOUT title + figures, controls, stance strip, lanes with a stance column; then sleep chart, bloc table, the 1M+ posts */
+:root{color-scheme:dark;--bg:#12110f;--panel:#1b1a17;--ink:#e9e4da;--ink2:#a39d92;--ink3:#6f6a62;--rule:#2c2a26;--tr:#ff4d47;--cn:#ffc93c;--neu:#8f8a83;--night:rgba(90,120,220,.09)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.5 "EB Garamond","Palatino Linotype",Palatino,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1400px;margin:0 auto}
+h1{font-weight:600;font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font-weight:600;font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.01em;margin:48px 0 8px;text-wrap:balance}
+.sub{color:var(--ink2);margin:0;max-width:64ch}
+.head{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:end}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;border-top:1px solid var(--rule);padding-top:12px}
+.figs.strip4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:48px}
+.figs b{display:block;font-weight:600;font-size:clamp(24px,2.6vw,32px);line-height:1.1;white-space:nowrap}
+.figs span{display:block;color:var(--ink2);font-size:14px;line-height:1.3}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:22px 0 8px}
+button,select{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid #3a3732;border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover,select:hover{border-color:var(--ink3)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--cn);outline-offset:2px}
+#play{min-width:96px}
+.clk{display:flex;flex-direction:column;line-height:1.15;min-width:13ch}
+#clock{font-size:20px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+#local{font:13px system-ui,sans-serif;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+#scrub{flex:1 1 220px;accent-color:var(--cn);height:44px}
+.fig{position:relative}
+.fig canvas{display:block;width:100%}
+#strip{height:96px;cursor:ew-resize;touch-action:none}
+#lanes{cursor:crosshair;touch-action:pan-y}
+#tip{position:absolute;pointer-events:none;background:var(--bg);color:var(--ink);font:13px/1.4 system-ui,sans-serif;padding:6px 8px;border:1px solid var(--rule);white-space:nowrap;display:none;z-index:2}
+.read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:22px;font-size:16px}
+.read p{margin:0 0 10px;color:var(--ink2)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 2px;vertical-align:0}
+ol{margin:0;padding-left:1.4em;color:var(--ink2)}
+ol li{margin-bottom:4px}
+ol time{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sleep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;align-items:start}
+.sleep p{color:var(--ink2);margin:0 0 10px}
+.sleep b{color:var(--ink)}
+#sleepfig{position:relative;height:300px}
+#sleepfig svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:12px system-ui,sans-serif;fill:var(--ink3)}
+svg .lab{font:15px "EB Garamond",Georgia,serif;fill:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{font:13px system-ui,sans-serif;color:var(--ink3);text-align:left;font-weight:400;padding:6px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}
+td{padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:middle}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fl{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;letter-spacing:2px;white-space:nowrap}
+.fl small{font:12px system-ui,sans-serif;color:var(--ink3);margin:0 6px 0 1px;letter-spacing:0}
+.st{display:flex;width:160px;height:12px;background:var(--rule)}
+.st i{display:block;height:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:11px;background:var(--ink);color:var(--bg);font:700 13px system-ui,sans-serif;flex:none}
+.card.ev{border-color:#6f6a62}
+.evb{all:unset;cursor:pointer;display:inline}
+.evb:hover{color:var(--ink)}
+.evb:focus-visible{outline:2px solid var(--cn);outline-offset:2px}
+#arab{color:var(--ink2);margin:10px 0 0;max-width:72ch}
+#arab b{color:var(--ink)}
+.pa{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.pa span{display:inline-flex;flex-direction:column;align-items:center;background:#000;border:2px solid #fff;padding:3px 9px 4px;line-height:1;font-family:system-ui,sans-serif;text-transform:uppercase;color:#fff}
+.pa span b:first-child{font-size:10px;letter-spacing:.14em;font-weight:700;padding-bottom:3px}
+.pa span b:last-child{font-size:15px;letter-spacing:.02em;font-weight:900;background:#fff;color:#000;padding:2px 6px}
+.pa small{font:13px system-ui,sans-serif;color:var(--ink2)}
+.dv{display:grid;grid-template-columns:3.2em 72px 72px 3.2em;align-items:center;gap:4px;font:13px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.dv i{height:10px;display:block}
+.dv .l{justify-self:end;background:var(--tr)}
+.dv .r{background:var(--cn)}
+.dv span:first-child{text-align:right;color:var(--tr)}
+.dv span:last-child{color:var(--cn)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.card.hi{border-color:var(--cn)}
+.card h3{margin:0;font-size:19px;font-weight:600;line-height:1.2;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.meta{font:13px system-ui,sans-serif;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 10px}
+.chip{font:12px system-ui,sans-serif;border:1px solid #3a3732;border-radius:20px;padding:1px 8px;white-space:nowrap}
+.chip.t{color:var(--tr);border-color:color-mix(in srgb,var(--tr) 45%,transparent)}
+.chip.c{color:var(--cn);border-color:color-mix(in srgb,var(--cn) 45%,transparent)}
+.chip.off{color:var(--ink3)}
+.imgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
+.imgs img{width:100%;max-height:340px;object-fit:contain;background:#000;border-radius:4px}
+.orig{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:14em;overflow:auto}
+.en{margin:0;color:var(--ink2);white-space:pre-wrap;overflow-wrap:anywhere;max-height:14em;overflow:auto;border-left:2px solid var(--rule);padding-left:10px}
+.en.none{font:13px system-ui,sans-serif;color:var(--ink3)}
+.inote{font:13px/1.4 system-ui,sans-serif;color:var(--ink2);margin:0}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.acts a,.acts button{font:14px system-ui,sans-serif;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;border:1px solid #3a3732;border-radius:6px;background:transparent}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+#modal .card{max-width:560px;width:100%;max-height:calc(100% - 32px);overflow:auto}
+#modal .x{align-self:flex-end;min-height:36px;padding:0 12px;font:14px system-ui,sans-serif}
+.note{font:12px/1.5 system-ui,sans-serif;color:var(--ink3);margin-top:18px;max-width:110ch}
+@media(max-width:820px){.head,.read,.sleep{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.figs,.figs.strip4{grid-template-columns:minmax(0,1fr)}.figs b{display:inline;font-size:24px;margin-right:8px}.figs span{display:inline}#strip{height:76px}.st{width:90px}#sleepfig{height:260px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+<div class="head">
+  <div>
+    <div class="pa" role="note" aria-label="Parental advisory: explicit content. Slurs, sexual insults and ethnic abuse, shown as posted."><span><b>Parental advisory</b><b>Explicit content</b></span><small>Slurs, sexual insults and ethnic abuse, shown as posted.</small></div>
+    <h1>World War Meme: The Turkish Skirmish</h1>
+    <p class="sub">Every post about the fight on X, Oct 18–28, 2026, in a lane for where its author is from, flagged the way accounts flag their own bios. Numbered badges mark the six posts that drove the fight; pennants mark the other posts with over a million views. Click either to read it.</p>
+  </div>
+</div>
+
+<div class="ctl">
+  <button id="play" type="button" aria-label="Play or pause">Play</button>
+  <div class="clk"><span id="clock">Oct 18 00:00</span><span id="local"></span></div>
+  <input id="scrub" type="range" min="0" max="15840" step="10" value="0" aria-label="Time">
+  <select id="speed" aria-label="Speed">
+    <option value="8">1 day = 8 s</option>
+    <option value="4" selected>1 day = 4 s</option>
+    <option value="2">1 day = 2 s</option>
+  </select>
+</div>
+
+<div class="fig" id="fig">
+  <canvas id="strip" aria-label="Posts per hour, pro-Turkey above the line and pro-China below"></canvas>
+  <canvas id="lanes" role="img" aria-label="Swim lanes: posts by country or region over time, Oct 18 to 28, 2026. Activity peaks Oct 20 to 23; Turkish and Chinese lanes are busiest, then Arab and Western. The table below gives each lane's split between the sides."></canvas>
+  <div id="tip"></div>
+</div>
+
+<div class="read">
+  <div>
+    <p>Each dot is a post, placed by time and by where its author is from; the higher the dot, the more views (top of lane ≈ 17M). Colour is the side the post took: <span class="sw" style="background:var(--tr)"></span>pro-Turkey, <span class="sw" style="background:var(--cn)"></span>pro-China, <span class="sw" style="background:var(--neu)"></span>neither. A line joins a reply or quote to the post it answers. Blue-shaded bands in the Turkey and China lanes are 1–7 am local time. The bar on the right of each lane splits its posts so far into pro-Turkey, uncommitted (watching or commenting without taking a side, grey), other (attacking both sides, or about something else, dark) and pro-China.</p>
+    <p id="third"></p>
+  </div>
+  <div><ol id="events"></ol></div>
+</div>
+
+<div class="figs strip4" id="figs" aria-live="polite"><div><b>…</b><span>posts loading</span></div></div>
+<section class="sleep">
+  <div>
+    <h2>Turkey sleeps. China doesn't.</h2>
+    <p id="sleeptxt"></p>
+  </div>
+  <div id="sleepfig" role="img" aria-label="Share of Turkish and Chinese posts by hour of day, Istanbul time"></div>
+</section>
+
+<h2>Who joined, flagged, and took which side</h2>
+<p class="sub">Flags are the flag emoji authors put in their display name, bio or location (☀ is the Kurdish sun). The side columns split each lane's posts: uncommitted means watching or commenting without taking a side; other means attacking both sides or posting about something else.</p>
+<p id="arab"></p>
+<div class="scroll"><table id="blocs"></table></div>
+
+<h2>The key posts</h2>
+<p class="sub" id="keysub">The numbered posts first (the post that started it all was gone before the data was collected), then every other post with over a million views, in time order. Text and images as posted, with English translations.</p>
+<div class="cards" id="cards"></div>
+
+<p class="note"><b>How this was made.</b> Posts were collected from X through twitterapi.io and twitterapis.com on Oct 23–28, 2026: the threads at the centre of the fight, the timelines of the main accounts, and keyword searches. Retweets are left out; times are UTC unless marked. Claude, Anthropic's AI model, placed each account in a country or region from its profile and posts, judged which side each post took, and translated the key posts. Hand-checked samples agreed with it most of the time but not always, and it tends to read neutral posts as pro-China, so treat small lanes and small differences loosely. After Oct 25 (shaded) the fight moved into English. Lines appear only where both posts were collected, and the main threads were collected more fully than the rest, so the lines are a sample. Accounts are named only for posts with 100K+ views. Some of the biggest posts aim elsewhere, at Muslims, Arabs, Indonesians or Japanese, and are tagged "spillover": once the fight was on, people took pot-shots at everyone.</p>
+</div></main>
+
+<div id="modal" role="dialog" aria-modal="true" aria-label="Post"></div>
+
+<script>
+{
+const NAME={TR:"Turkey",CN:"China",ARAB:"Arab",WEST:"Western",IR:"Iran",HISP:"Hispanic",KUR:"Kurdish",IN:"India",JP:"Japan",GR:"Greece",TW:"Taiwan",AZ_TURKIC:"Turkic",UYG:"Uyghur",HK:"Hong Kong",PK:"Pakistan",OTHER:"Other / can't tell"};
+const MULTI={ARAB:3,WEST:3,HISP:3,AZ_TURKIC:3};          // composite blocs show their top three bio flags
+const THEME={HISTORY_IDENTITY:"history and identity",XINJIANG:"Xinjiang",ETHNIC_INSULT:"ethnic insult",ECONOMY:"economy",FREE_SPEECH:"free speech",MEME_FLAG:"flag memes",COALITION:"calling in allies"};
+const STN=["pro-Turkey","pro-China","uncommitted","other"],SK={PRO_TR:0,PRO_CN:1,NEUTRAL_META:2,OTHER:3};
+const EVENTS=[[2110,"@BarkinResmii's post that started it","2112139332068786465"],[2334,"@LeLeluax's reply goes viral (17.3M views)","2112195581095682048"],[2420,"@HeWei36911: Turks are \"another kind of Indian\" (2.3M)","2112217344411828665"],[3626,"@EricY_SH's insult post (1.9M)","2112520878131130472"],[5826,"@EricY_SH's olive-branch essay to \"respected friends\" (429K)","2113074558848872951"],[7483,"@MsMelChen history thread (737K)","2113491599623627086"],[11520,"The fight moves into English",""]];
+const MAXM=11*1440,D1=8*1440,LIFE=300,GLOW=90,LBL=720,IST=180,BJS=480;
+const $=id=>document.getElementById(id);
+const fig=$("fig"),strip=$("strip"),lanes=$("lanes"),tip=$("tip"),play=$("play"),scrub=$("scrub"),speed=$("speed"),clock=$("clock"),modal=$("modal");
+const css=getComputedStyle(document.documentElement),cv=n=>css.getPropertyValue(n).trim();
+const COL=[cv("--tr"),cv("--cn"),cv("--neu"),"#5d5953"],INK=cv("--ink"),INK3=cv("--ink3"),RULE=cv("--rule"),BG=cv("--bg"),NIGHT=cv("--night");
+const EMO='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=v=>v>=1e6?(v/1e6).toFixed(1)+"M":v>=1e3?Math.round(v/1e3)+"K":String(v);
+const nf=v=>v.toLocaleString("en-US"),pct=(a,b)=>b?Math.round(a/b*100):0;
+const hm=m=>{const d=new Date(Date.UTC(2026,9,18)+m*6e4);return String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0")};
+const when=m=>new Date(Date.UTC(2026,9,18)+m*6e4).toLocaleString("en-US",{timeZone:"UTC",weekday:"short",month:"short",day:"numeric"})+" "+hm(m);
+let BSET=new Set(),hoverB=null,BADGES=[],KSET=new Set(),D,K=[],N,L,X,Y,R,laneY,laneH,W,H,SH,ML,MR,EV,dpr,base,bctx,drawn=0,cnt,stc,cur=0,playing=false,last=0,hover=-1,FL={},KIDX=new Map();
+
+$("events").innerHTML=EVENTS.map(([m,t],n)=>`<li><button type="button" class="evb" data-n="${n}"><time>${esc(when(m).replace(/^\w+, /,""))}</time> ${esc(t)}</button></li>`).join("");
+const ub=(arr,v)=>{let lo=0,hi=arr.length;while(lo<hi){const mid=(lo+hi)>>1;if(arr[mid]<=v)lo=mid+1;else hi=mid}return lo};
+const xOf=m=>ML+m/MAXM*(W-ML-MR);
+const night=(m,off)=>{const h=((m+off)%1440+1440)%1440/60;return h>=1&&h<7};
+
+function flagsOf(k){const f=D.flags[k];if(k==="OTHER"||!f||!f.top.length)return "";return f.top.slice(0,MULTI[k]||1).map(x=>x[0]==="☀"?"☀️":x[0]).join("")}
+function uyghurFlag(c,x,y,h){const w=h*1.5;c.fillStyle="#62a8e5";c.fillRect(x,y,w,h);c.fillStyle="#fff";c.beginPath();c.arc(x+w*.36,y+h/2,h*.32,0,7);c.fill();
+  c.fillStyle="#62a8e5";c.beginPath();c.arc(x+w*.43,y+h/2,h*.27,0,7);c.fill();c.fillStyle="#fff";c.beginPath();c.arc(x+w*.62,y+h/2,h*.1,0,7);c.fill();return w}
+
+function layout(){
+  W=fig.clientWidth;dpr=Math.min(devicePixelRatio||1,2);
+  const narrow=W<560;ML=narrow?54:168;MR=narrow?62:180;EV=46;
+  const tot=L.reduce((a,b)=>a+Math.sqrt(b),0),target=narrow?620:Math.max(560,Math.min(760,innerHeight-260));
+  const k=(target-L.length*18)/tot;laneH=L.map(n=>Math.round(18+k*Math.sqrt(n)));
+  laneY=[];let y=EV;for(const h of laneH){laneY.push(y);y+=h}H=y+24;SH=strip.clientHeight;
+  for(const [c,h] of [[strip,SH],[lanes,H]]){c.width=W*dpr;c.height=h*dpr;c.style.height=h+"px"}
+  let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  X=new Float32Array(N);Y=new Float32Array(N);R=new Float32Array(N);
+  for(let i=0;i<N;i++){const l=D.lane[i],h=laneH[l],v=D.lv[i]/100;X[i]=xOf(D.m[i]);
+    Y[i]=laneY[l]+h-4-(v/7.3)*(h-8)+(rnd()-.5)*3;R[i]=.8+Math.pow(v/7.3,3)*3.6}
+  // numbered badges sit 20px above their post, pushed right where they would overlap, with a leader to the dot
+  BADGES=[];let px=-1e9;
+  EVENTS.forEach(([m,t,id],n)=>{if(!id)return;const i=KIDX.has(id)?KIDX.get(id):-1;
+    const x=i>=0?X[i]:xOf(m),y=i>=0?Y[i]:laneY[0]+laneH[0]*.45,bx=Math.max(x,px+19);px=bx;BADGES.push({n,i,m,x,y,bx,by:Math.max(EV+9,y-22)})});
+  base=document.createElement("canvas");base.width=W*dpr;base.height=H*dpr;bctx=base.getContext("2d");bctx.scale(dpr,dpr);resetBase();
+}
+function resetBase(){
+  const c=bctx,x1=W-MR,b0=H-24;c.fillStyle=BG;c.fillRect(0,0,W,H);
+  c.fillStyle="rgba(255,255,255,.025)";c.fillRect(xOf(D1),EV,x1-xOf(D1),b0-EV);
+  // 1-7 am local in the two main lanes: Istanbul (UTC+3) and Beijing (UTC+8)
+  c.fillStyle=NIGHT;[[0,IST],[1,BJS]].forEach(([l,off])=>{for(let d=-1;d<=11;d++){const a=d*1440+60-off,b=a+360,xa=xOf(Math.max(0,a)),xb=xOf(Math.min(MAXM,b));if(xb>xa)c.fillRect(xa,laneY[l]+1,xb-xa,laneH[l]-1)}});
+  c.font="11px system-ui,sans-serif";c.textAlign="center";
+  for(let d=0;d<=11;d++){const x=xOf(d*1440);c.fillStyle=RULE;c.fillRect(x,EV,1,b0-EV);
+    if(d<11&&(W>=560||d%2===0)){c.fillStyle=INK3;c.fillText("Oct "+(18+d),xOf(d*1440+720),H-8)}}
+  c.fillStyle=RULE;laneY.forEach((y,i)=>{if(i)c.fillRect(ML,y,x1-ML,1)});c.fillRect(x1+4,EV,1,b0-EV);
+  {const x=xOf(D1),n=EVENTS.length;c.strokeStyle="rgba(233,228,218,.22)";c.setLineDash([2,3]);c.beginPath();c.moveTo(x,EV-14);c.lineTo(x,b0);c.stroke();c.setLineDash([]);
+    c.font="600 11px system-ui,sans-serif";c.fillStyle="#2c2a26";c.beginPath();c.arc(x,EV-22,8,0,7);c.fill();c.fillStyle=INK;c.fillText(n,x,EV-18);
+    if(W>=560){c.textAlign="left";c.font="italic 13px 'EB Garamond',Georgia,serif";c.fillStyle=INK3;c.fillText("English phase",x+12,EV-18)}}
+  c.textAlign="left";c.font="11px system-ui,sans-serif";c.fillStyle=INK3;
+  if(W>=560){c.fillText("% of lane's posts so far",x1+14,EV-24);let hx=x1+14;
+    [["pro-TR",COL[0]],[" · ",INK3],["uncommitted",INK],[" · ",INK3],["pro-CN",COL[1]]].forEach(([t,cl])=>{c.fillStyle=cl;c.fillText(t,hx,EV-9);hx+=c.measureText(t).width})}
+  drawn=0;cnt=new Array(L.length).fill(0);stc=L.map(()=>[0,0,0]);
+}
+function drawUpTo(n){
+  if(n<drawn)resetBase();
+  const c=bctx;
+  for(let i=drawn;i<n;i++){const l=D.lane[i],s=D.st[i];cnt[l]++;if(s<3)stc[l][s]++;
+    c.globalAlpha=s===2?.45:.7;c.fillStyle=COL[s];c.beginPath();c.arc(X[i],Y[i],R[i],0,7);c.fill()}
+  c.globalAlpha=1;drawn=n;
+}
+let HB,HMAX;
+function drawStrip(){
+  const c=strip.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,SH);
+  const mid=SH/2,bw=(W-ML-MR)/HB.length,sc=(mid-6)/HMAX,ch=cur/60;
+  HB.forEach(([t,n],h)=>{const x=ML+h*bw;c.globalAlpha=h<ch?.95:.18;
+    c.fillStyle=COL[0];c.fillRect(x,mid-t*sc,Math.max(1,bw-.5),t*sc);c.fillStyle=COL[1];c.fillRect(x,mid+1,Math.max(1,bw-.5),n*sc)});
+  c.globalAlpha=1;c.fillStyle=RULE;c.fillRect(ML,mid,W-ML-MR,1);
+  c.font="13px 'EB Garamond',Georgia,serif";c.textAlign="right";
+  c.fillStyle=COL[0];c.fillText(W<560?"pro-TR":"pro-Turkey",ML-8,mid-8);c.fillStyle=COL[1];c.fillText(W<560?"pro-CN":"pro-China",ML-8,mid+18);
+  c.fillStyle=INK3;c.font="11px system-ui,sans-serif";c.fillText(HMAX+"/h",ML-8,12);
+  c.fillStyle=INK;c.fillRect(xOf(cur),0,1.5,SH);
+}
+function pennant(c,x,y,col,hot){c.strokeStyle=INK;c.lineWidth=1;c.beginPath();c.moveTo(x,y);c.lineTo(x,y-13);c.stroke();
+  c.fillStyle=col;c.beginPath();c.moveTo(x,y-13);c.lineTo(x+9,y-10);c.lineTo(x,y-7);c.closePath();c.fill();
+  if(hot){c.beginPath();c.arc(x,y,6,0,7);c.stroke()}}
+function frame(){
+  const n=ub(D.m,cur);drawUpTo(n);
+  const c=lanes.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);c.drawImage(base,0,0,W,H);
+  c.lineWidth=1;
+  for(let i=ub(D.m,cur-LIFE);i<n;i++){const p=D.par[i];if(p<0)continue;const a=1-(cur-D.m[i])/LIFE;
+    c.strokeStyle=COL[D.st[i]];c.globalAlpha=.42*a*a;c.beginPath();c.moveTo(X[p],Y[p]);c.quadraticCurveTo(X[i],Y[p],X[i],Y[i]);c.stroke()}
+  for(let i=ub(D.m,cur-GLOW);i<n;i++){const a=1-(cur-D.m[i])/GLOW;c.globalAlpha=.5*a;c.fillStyle=COL[D.st[i]];c.beginPath();c.arc(X[i],Y[i],R[i]+4*a,0,7);c.fill()}
+  c.globalAlpha=1;
+  for(const i of KIDX.values())if(i<n&&!BSET.has(i))pennant(c,X[i],Y[i],COL[D.st[i]],i===hover);
+  c.font="700 11px system-ui,sans-serif";c.textAlign="center";
+  for(const b of BADGES){if(cur<b.m)continue;const age=cur-b.m,hot=hoverB===b;
+    c.strokeStyle=INK;c.globalAlpha=.7;c.lineWidth=1;c.beginPath();c.moveTo(b.x,b.y);c.lineTo(b.bx,b.by);c.stroke();c.globalAlpha=1;
+    if(b.i>=0){c.beginPath();c.arc(b.x,b.y,R[b.i]+2.5,0,7);c.stroke()}
+    if(age<GLOW*2){const a=1-age/(GLOW*2);c.fillStyle=INK;c.globalAlpha=.35*a;c.beginPath();c.arc(b.bx,b.by,9+10*a,0,7);c.fill();c.globalAlpha=1}
+    c.fillStyle=b.i>=0?INK:BG;c.beginPath();c.arc(b.bx,b.by,hot?10:9,0,7);c.fill();if(b.i<0){c.setLineDash([2,2]);c.stroke();c.setLineDash([])}
+    c.fillStyle=b.i>=0?BG:INK;c.fillText(b.n+1,b.bx,b.by+4)}
+  c.lineWidth=1;
+  c.font="italic 13px 'EB Garamond',Georgia,serif";c.textAlign="left";c.lineWidth=4;c.strokeStyle=BG;
+  for(let i=ub(D.m,cur-LBL);i<n;i++){const b=D.big[i];if(!b||b[1]<1e6)continue;
+    c.globalAlpha=Math.min(1,2*(1-(cur-D.m[i])/LBL));const t="@"+b[0]+" "+fmt(b[1]);
+    const tx=Math.min(X[i]+11,W-MR-c.measureText(t).width);c.strokeText(t,tx,Y[i]-14);c.fillStyle=INK;c.fillText(t,tx,Y[i]-14)}
+  c.globalAlpha=1;c.lineWidth=1;
+  const narrow=W<560,x1=W-MR;
+  D.lanes.forEach((k,l)=>{const y=laneY[l]+laneH[l]/2+5;let x=6;c.textAlign="left";
+    if(k==="UYG")x+=uyghurFlag(c,x,y-10,11)+5;else{const f=flagsOf(k);if(f){c.font="13px "+EMO;c.fillStyle=INK;c.fillText(f,x,y);x+=c.measureText(f).width+5}}
+    if(!narrow||!flagsOf(k)&&k!=="UYG"){c.font=(l<2?"600 ":"")+"14px 'EB Garamond',Georgia,serif";c.fillStyle=INK;const nm=narrow?(k==="OTHER"?"Other":k):NAME[k];c.fillText(nm,x,y);x+=c.measureText(nm).width}
+    if(l<2&&night(cur,l?BJS:IST)){c.font="italic 13px 'EB Garamond',Georgia,serif";c.fillStyle=INK3;c.fillText(" zzz",x,y)}
+    const [a,b,u]=stc[l],t=pct(a,cnt[l]),cn=pct(b,cnt[l]),un=pct(u,cnt[l]);c.font="12px system-ui,sans-serif";
+    const bx=narrow?x1+6:x1+44,bw=narrow?52:100,bh=narrow?8:12,by=y-(narrow?8:10);
+    if(cnt[l]){const seg=[[a,COL[0]],[u,COL[2]],[cnt[l]-a-b-u,"#3a3732"],[b,COL[1]]];let sx=bx;
+      for(const [v,cl] of seg){const w=v/cnt[l]*bw;c.fillStyle=cl;c.fillRect(sx,by,w,bh);sx+=w}
+      if(!narrow){c.textAlign="right";c.fillStyle=COL[0];c.fillText(t+"%",bx-4,y);c.textAlign="left";c.fillStyle=COL[1];c.fillText(cn+"%",bx+bw+4,y);
+        const uw=u/cnt[l]*bw;if(uw>=24){c.textAlign="center";c.fillStyle=BG;c.font="600 11px system-ui,sans-serif";c.fillText(un,bx+a/cnt[l]*bw+uw/2,y-1)}}}});
+  c.fillStyle=INK;c.globalAlpha=.7;c.fillRect(xOf(cur),EV,1.5,H-24-EV);c.globalAlpha=1;
+  if(hover>=0&&hover<n&&!KSET.has(hover)){c.strokeStyle=INK;c.lineWidth=1.5;c.beginPath();c.arc(X[hover],Y[hover],R[hover]+4,0,7);c.stroke()}
+  drawStrip();clock.textContent=when(Math.round(cur))+" UTC";scrub.value=cur;
+  $("local").textContent=`Istanbul ${hm(cur+IST)}${night(cur,IST)?" (night)":""} · Beijing ${hm(cur+BJS)}${night(cur,BJS)?" (night)":""}`;
+}
+function tick(t){if(!playing)return;const dt=Math.min(64,t-last);last=t;cur=Math.min(MAXM,cur+dt*1440/(speed.value*1000));frame();
+  if(cur>=MAXM){setPlaying(false);return}requestAnimationFrame(tick)}
+function setPlaying(p){if(p&&cur>=MAXM)cur=0;playing=p;play.textContent=p?"Pause":(cur>=MAXM?"Replay":"Play");if(p){last=performance.now();requestAnimationFrame(tick)}else frame()}
+function seek(e){const r=strip.getBoundingClientRect();cur=Math.max(0,Math.min(MAXM,(e.clientX-r.left-ML)/(W-ML-MR)*MAXM));if(!playing)frame()}
+function nearest(e){const r=lanes.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,n=ub(D.m,cur);let best=-1,bd=200;
+  // pennants win: the whole flag (dot up to 13px above it) is the target
+  for(const i of KSET){if(i>=n)continue;const d=(X[i]+3-mx)**2+Math.max(0,Math.abs(Y[i]-7-my)-7)**2;if(d<bd){bd=d;best=i}}
+  if(best>=0)return best;bd=100;
+  for(let i=0;i<n;i++){const d=(X[i]-mx)**2+(Y[i]-my)**2;if(d<bd){bd=d;best=i}}return best}
+function badgeAt(e){const r=lanes.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  return BADGES.find(b=>cur>=b.m&&(b.bx-mx)**2+(b.by-my)**2<=144)||null}
+function findDot(e){
+  const bd=badgeAt(e);if(bd!==hoverB){hoverB=bd;if(!playing)frame()}
+  if(bd){hover=-1;const ev=EVENTS[bd.n];tip.innerHTML=`<b>${bd.n+1}</b> · ${esc(ev[1])}<br>${esc(when(ev[0]))} UTC<br><i>${bd.i>=0?"Click to read the post":"Gone before collection, probably deleted"}</i>`;
+    tip.style.display="block";const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-tw,bd.bx+14))+"px";tip.style.top=(strip.offsetHeight+bd.by+14)+"px";return}
+  const best=nearest(e);hover=best;
+  if(best<0){tip.style.display="none";if(!playing)frame();return}
+  const b=D.big[best],p=D.par[best],key=keyAt(best);
+  tip.innerHTML=[b?"<b>@"+esc(b[0])+"</b> · "+esc(fmt(b[1]))+" views":esc(fmt(Math.round(10**(D.lv[best]/100))))+" views",
+    esc(NAME[D.lanes[D.lane[best]]])+" · "+esc(STN[D.st[best]]),esc(when(D.m[best]))+" UTC"+(p>=0?" · "+(D.kind[best]===1?"replies to":"quotes")+" "+esc(NAME[D.lanes[D.lane[p]]]):""),
+    key?"<i>Click to read the post</i>":""].filter(Boolean).join("<br>");
+  tip.style.display="block";const tw=tip.offsetWidth;
+  tip.style.left=Math.max(0,Math.min(W-tw,X[best]+12-(X[best]+12+tw>W?tw+24:0)))+"px";tip.style.top=(strip.offsetHeight+Y[best]+12)+"px";
+  if(!playing)frame();
+}
+const keyAt=i=>K.find(k=>KIDX.get(k.id)===i);
+function card(k,inModal){
+  const i=KIDX.get(k.id),lane=i!=null?D.lanes[D.lane[i]]:"OTHER",s=SK[k.stance]??3,off=(k.themes||[]).includes("OFF_TOPIC");
+  const at=new Date(k.at),m=(at-Date.UTC(2026,9,18))/6e4;
+  const imgs=k.imgs.length?`<div class="imgs">${k.imgs.map((src,j)=>`<img loading="lazy" src="${esc(src)}" alt="${esc(k.img_notes?.[j]||"Image from the post")}">`).join("")}</div>`:"";
+  const notes=(k.img_notes||[]).map(t=>`<p class="inote">${esc(t)}</p>`).join("");
+  const en=k.lang==="en"?"":k.en?`<p class="en">${esc(k.en)}</p>`:`<p class="en none">English translation pending</p>`;
+  return `<article class="card${k.event?" ev":""}" data-id="${esc(k.id)}">${inModal?'<button class="x" type="button">Close</button>':""}
+  <h3>${k.event?`<span class="badge">${k.event}</span>`:""}<span class="fl">${esc(lane==="UYG"?"":flagsOf(lane))}</span>@${esc(k.handle)}</h3>
+  <div class="meta"><span>${esc(NAME[lane])}</span><span>${esc(when(Math.round(m)))} UTC</span><span>${esc(fmt(k.views))} views</span>${k.likes!=null?`<span>${esc(fmt(k.likes))} likes</span>`:""}</div>
+  <div class="meta"><span class="chip ${s===0?"t":s===1?"c":""}">${esc(STN[s])}</span>${(k.themes||[]).filter(t=>t!=="OFF_TOPIC").map(t=>THEME[t]).filter(Boolean).map(t=>`<span class="chip">${esc(t)}</span>`).join("")}${off?'<span class="chip off">spillover</span>':""}</div>
+  ${imgs}${notes}<p class="orig" lang="${esc(k.lang)}">${esc(k.text)}</p>${en}
+  <div class="acts">${inModal?"":'<button type="button" class="go">Show in timeline</button>'}<a href="${esc(k.url)}" target="_blank" rel="noopener">Open on X</a></div></article>`;
+}
+function openEvent(n){const [m,t,id]=EVENTS[n];setPlaying(false);
+  if(!id){cur=m+60;frame();fig.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});return}
+  const k=K.find(x=>x.id===id);if(cur<m)cur=Math.min(MAXM,m+30);frame();
+  if(k){openKey(k);return}
+  modal.innerHTML=`<article class="card"><button class="x" type="button">Close</button><h3><span class="badge">${n+1}</span>${esc(t)}</h3>
+  <div class="meta"><span>Turkey</span><span>${esc(when(m))} UTC</span></div>
+  <p class="en none">This post was gone by the time the data was collected (from Oct 23), probably deleted, so it has no dot. The badge marks when it was posted, in the Turkish lane.</p>
+  <div class="acts"><a href="https://x.com/i/status/${esc(id)}" target="_blank" rel="noopener">Open on X</a></div></article>`;
+  modal.style.display="flex";modal.querySelector(".x").focus()}
+function openKey(k){modal.innerHTML=card(k,true);modal.style.display="flex";modal.querySelector(".x").focus()}
+function closeModal(){modal.style.display="none";modal.innerHTML=""}
+modal.addEventListener("click",e=>{if(e.target===modal||e.target.closest(".x"))closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();if(e.code==="Space"&&e.target===document.body){e.preventDefault();setPlaying(!playing)}});
+
+function summary(){
+  const tr=0,cn=1;let k=0,cross=0,toCN=0,toTR=0;
+  for(let i=0;i<N;i++){const p=D.par[i];if(p<0)continue;const a=D.lane[i],b=D.lane[p];if(D.lanes[a]==="OTHER"||D.lanes[b]==="OTHER")continue;
+    k++;if(a!==b)cross++;if(a>cn){if(b===cn)toCN++;if(b===tr)toTR++}}
+  const days=new Array(11).fill(0);D.m.forEach(m=>days[m/1440|0]++);const pk=days.indexOf(Math.max(...days));
+  const sh=(l,off)=>{let a=0,t=0;for(let i=0;i<N;i++)if(D.lane[i]===l){t++;if(night(D.m[i],off))a++}return pct(a,t)};
+  const trN=sh(0,IST),cnI=sh(1,IST),cnN=sh(1,BJS);
+  $("figs").innerHTML=`<div><b>${trN}% vs ${cnI}%</b><span>of Turkish vs Chinese posts sent 1–7 am Istanbul time</span></div>
+<div><b>${nf(N)}</b><span>posts about the fight, ${nf(days[pk])} on the busiest day (Oct ${18+pk})</span></div>
+<div><b>${pct(cross,k)}%</b><span>of replies and quotes went to someone from another country (n = ${nf(k)})</span></div>
+<div><b>${nf(toCN)} : ${toTR}</b><span>replies and quotes from other countries into Chinese vs Turkish posts</span></div>`;
+  $("sleeptxt").innerHTML=`Between 1 and 7 am Istanbul time, Turkish accounts sent <b>${trN}%</b> of their posts. Chinese accounts sent <b>${cnI}%</b> of theirs in the same six hours: morning in Beijing. And Chinese accounts kept going through their own night too, sending <b>${cnN}%</b> of posts between 1 and 7 am Beijing time. Shift by shift, there was always someone on the Chinese side to answer.`;
+  const st=b=>{const l=D.lanes.indexOf(b);let t=0,c=0;for(let i=0;i<N;i++)if(D.lane[i]===l){if(D.st[i]===0)t++;else if(D.st[i]===1)c++}return [t,c]};
+  const [ir,ug]=[st("IR"),st("UYG")];
+  $("third").textContent=`Other countries mostly argued in Chinese threads, and when they took a side it was usually China's: Iranian accounts ${ir[1]} pro-China to ${ir[0]} pro-Turkey. Uyghur accounts are the exception, ${ug[0]} to ${ug[1]} pro-Turkey. Small lanes are small samples, and the AI that judged sides sometimes read neutral posts as pro-China.`;
+}
+function blocTable(){
+  const rows=D.lanes.map((k,l)=>{const s=[0,0,0,0];let n=0;for(let i=0;i<N;i++)if(D.lane[i]===l){n++;s[D.st[i]]++}
+    const f=D.flags[k]||{authors:0,with_flag:0,top:[]};return {k,n,s,p:s.map(v=>n?v/n*100:0),f}});
+  $("blocs").innerHTML=`<thead><tr><th>Lane</th><th class="n">Posts</th><th class="n">Authors</th><th class="n">Flag in bio</th><th>Most common bio flags</th><th class="n" style="color:var(--tr)">Pro-Turkey</th><th class="n">Uncommitted</th><th class="n" style="color:var(--cn)">Pro-China</th><th class="n">Other</th><th><span class="sr">Stance shares</span></th></tr></thead><tbody>`+
+    rows.map(r=>`<tr><td>${esc(NAME[r.k])}</td><td class="n">${nf(r.n)}</td><td class="n">${nf(r.f.authors)}</td><td class="n">${pct(r.f.with_flag,r.f.authors)}%</td>
+    <td class="fl">${r.f.top.length?r.f.top.map(([e,c])=>`${esc(e==="☀"?"☀️":e)}<small>${c}</small>`).join(""):'<small>none</small>'}</td>
+    <td class="n" style="color:var(--tr)">${Math.round(r.p[0])}%</td><td class="n">${Math.round(r.p[2])}%</td><td class="n" style="color:var(--cn)">${Math.round(r.p[1])}%</td><td class="n" style="color:var(--ink3)">${Math.round(r.p[3])}%</td>
+    <td><div class="st" aria-hidden="true">${[[0,"--tr"],[2,"--neu"],[3,"other"],[1,"--cn"]].map(([j,v])=>`<i style="width:${r.p[j].toFixed(2)}%;background:${v==="other"?"#3a3732":`var(${v})`}"></i>`).join("")}</div></td></tr>`).join("")+"</tbody>";
+  const ar=rows.find(r=>r.k==="ARAB");
+  if(ar)$("arab").innerHTML=`Arab accounts were the biggest group outside Turkey and China, and mostly did not pick a side: of their ${nf(ar.n)} posts, <b>${nf(ar.s[2])}</b> (${Math.round(ar.p[2])}%) watched or commented without taking a side, <b style="color:var(--cn)">${nf(ar.s[1])}</b> pro-China and <b style="color:var(--tr)">${nf(ar.s[0])}</b> pro-Turkey. Why the uncommitted posts held back (Muslim solidarity with Turks, old grievances against them, or sympathy for China) is not something this data can tell.`;
+}
+function sleepChart(){
+  const el=$("sleepfig"),rows=[[0,"Turkey","--tr"],[1,"China","--cn"]];
+  const share=rows.map(([l])=>{const b=new Array(24).fill(0);let t=0;for(let i=0;i<N;i++)if(D.lane[i]===l){t++;b[Math.floor(((D.m[i]+IST)%1440)/60)]++}return b.map(v=>v/t)});
+  const mx=Math.max(...share.flat());
+  const draw=()=>{const W2=el.clientWidth,H2=el.clientHeight,l=W2<520?64:84,r=8,top=8,rowH=(H2-top-44)/2,bw=(W2-l-r)/24,xh=h=>l+h*bw;
+    let s=`<rect x="${xh(1)}" y="${top}" width="${6*bw}" height="${2*rowH+6}" fill="var(--night)"/>`;
+    rows.forEach(([li,nm,cl],ri)=>{const y0=top+ri*(rowH+6)+rowH;
+      s+=share[ri].map((v,h)=>`<rect x="${xh(h)+1}" y="${y0-v/mx*(rowH-4)}" width="${Math.max(1,bw-2)}" height="${v/mx*(rowH-4)}" fill="var(${cl})"/>`).join("");
+      s+=`<text class="lab" x="0" y="${y0-rowH/2}">${esc(nm)}</text><text x="0" y="${y0-rowH/2+16}">${Math.round(Math.max(...share[ri])*100)}% in peak hour</text>`;
+      s+=`<line x1="${l}" x2="${W2-r}" y1="${y0+.5}" y2="${y0+.5}" stroke="var(--rule)"/>`});
+    const yb=top+2*rowH+6;
+    for(let h=0;h<24;h+=W2<520?6:3){s+=`<text x="${xh(h+.5)}" y="${yb+16}" text-anchor="middle">${String(h).padStart(2,"0")}</text><text x="${xh(h+.5)}" y="${yb+32}" text-anchor="middle" style="fill:var(--ink3);opacity:.7">${String((h+5)%24).padStart(2,"0")}</text>`}
+    s+=`<text x="${l-6}" y="${yb+16}" text-anchor="end">Istanbul</text><text x="${l-6}" y="${yb+32}" text-anchor="end" style="opacity:.7">Beijing</text>`;
+    s+=`<text x="${xh(4)}" y="${top+14}" text-anchor="middle" style="fill:var(--ink2)">1–7 am Istanbul</text>`;
+    el.innerHTML=`<svg viewBox="0 0 ${W2} ${H2}">${s}</svg>`};
+  const ro=new ResizeObserver(draw);ro.observe(el);
+}
+function cards(){
+  if(!K.length){$("keysub").textContent="The key-post file did not load.";return}
+  const ord=[...K.filter(k=>k.event).sort((a,b)=>a.event-b.event),...K.filter(k=>!k.event)];
+  $("cards").innerHTML=ord.map(k=>card(k,false)).join("");
+  $("cards").addEventListener("click",e=>{const b=e.target.closest(".go");if(!b)return;const id=b.closest(".card").dataset.id,i=KIDX.get(id);if(i==null)return;
+    setPlaying(false);cur=Math.min(MAXM,D.m[i]+30);hover=i;frame();fig.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"})});
+}
+Promise.all([fetch("data.json").then(r=>r.json()),fetch("key.json").then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([d,k])=>{
+  D=d;K=k;N=d.m.length;L=d.lanes.map((_,l)=>d.lane.filter(v=>v===l).length);KIDX=new Map(Object.entries(d.key));KSET=new Set(KIDX.values());BSET=new Set(EVENTS.map(e=>KIDX.get(e[2])).filter(v=>v!=null));
+  HB=new Array(MAXM/60).fill(0).map(()=>[0,0]);for(let i=0;i<N;i++){const s=d.st[i];if(s<2)HB[Math.min(HB.length-1,d.m[i]/60|0)][s]++}HMAX=Math.max(...HB.flat());
+  summary();blocTable();sleepChart();cards();layout();
+  if(reduce){cur=MAXM;frame();play.textContent="Replay"}else{cur=1440;setPlaying(true)}
+  const ro=new ResizeObserver(()=>{if(fig.clientWidth!==W){layout();frame()}});ro.observe(fig);
+}).catch(()=>{$("figs").innerHTML="<div><b>—</b><span>data.json did not load</span></div>"});
+play.addEventListener("click",()=>setPlaying(!playing));
+scrub.addEventListener("input",()=>{cur=+scrub.value;if(!playing)frame()});
+strip.addEventListener("pointerdown",e=>{strip.setPointerCapture(e.pointerId);seek(e)});
+strip.addEventListener("pointermove",e=>{if(e.buttons)seek(e)});
+lanes.addEventListener("pointermove",findDot);
+$("events").addEventListener("click",e=>{const b=e.target.closest(".evb");if(b)openEvent(+b.dataset.n)});
+lanes.addEventListener("click",e=>{const bd=badgeAt(e);if(bd){openEvent(bd.n);return}const i=nearest(e),k=i>=0&&keyAt(i);if(k){setPlaying(false);openKey(k)}else findDot(e)});
+lanes.addEventListener("pointerleave",()=>{tip.style.display="none";hover=-1;hoverB=null;if(!playing&&D)frame()});
+}
+</script>
+</body>
+</html>
