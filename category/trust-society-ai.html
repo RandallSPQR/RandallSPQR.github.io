@@ -1,38 +1,7 @@
 ---
-layout: full-width
-title: Trust, Society & AI
+layout: archive
+title: "Trust, Society & AI"
 permalink: /category/trust-society-ai/
-nav_exclude: true
+area: trust-society-ai
+twin: archive
 ---
-
-<div class="category-page">
-  <h1 class="category-title">Trust, Society & AI</h1>
-
-  <p class="category-description">
-    I write about how trust forms, erodes, and collapses—from Paleolithic kin groups to digital-era crowds. My current project examines how humans will adapt to a world where more of our information, stories, and meaning-structures are created by AI.
-  </p>
-
-  <ul class="content-listing">
-    {% assign category_posts = site.posts | where_exp: "post", "post.categories contains 'trust-society-ai'" %}
-
-    {% if category_posts.size > 0 %}
-      {% for post in category_posts %}
-        <li class="listing">
-          <hr class="slender">
-          <a href="{{ post.url | prepend: site.baseurl }}">
-            <h3 class="contrast">{{ post.title }}</h3>
-          </a>
-          {% if post.subtitle %}
-            <p class="subtitle"><em>{{ post.subtitle }}</em></p>
-          {% endif %}
-          <br><span class="smaller">{{ post.date | date: "%B %-d, %Y" }}</span>
-          <div>{{ post.content | strip_html | remove: '![' | remove: '](' | truncatewords: 50 }}</div>
-        </li>
-      {% endfor %}
-    {% else %}
-      <li class="listing">
-        <p><em>Posts coming soon. Articles will appear here once categorized.</em></p>
-      </li>
-    {% endif %}
-  </ul>
-</div>

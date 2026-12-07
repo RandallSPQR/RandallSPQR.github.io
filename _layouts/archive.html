@@ -1,0 +1,63 @@
+---
+layout: default
+section: writing
+---
+{%- comment -%}
+The archive and the four area pages. A page that sets `area:` in its front
+matter shows that area only.
+{%- endcomment -%}
+{%- include essays.html -%}
+{%- assign all_essays = essays -%}
+{%- if page.area -%}
+  {%- assign essays = all_essays | where_exp: "p", "p.categories.first == page.area" -%}
+{%- endif -%}
+{%- assign by_year = essays | group_by_exp: "p", "p.date | date: '%Y'" -%}
+{%- assign first_year = essays.last.date | date: "%Y" -%}
+{%- assign most = 1 -%}
+{%- for y in by_year -%}{%- if y.size > most -%}{%- assign most = y.size -%}{%- endif -%}{%- endfor -%}
+{%- assign years_asc = by_year | reverse -%}
+<div class="wrap">
+  <header class="page-head archive-head">
+    <div>
+      <h1 class="page-head__title">Writing</h1>
+      <p class="page-head__lede">{{ essays.size }} essay{% if essays.size != 1 %}s{% endif %}{% if essays.size > 0 %} since {{ first_year }}, newest first. Essays per year
+        {%- capture spark_label %}Essays per year{% for y in years_asc %}, {{ y.name }}: {{ y.size }}{% endfor %}{% endcapture -%}
+        {%- assign spark_w = years_asc.size | times: 12 | minus: 3 -%}
+        <svg class="sparkline" role="img" aria-label="{{ spark_label }}" width="{{ spark_w }}" height="22" viewBox="0 0 {{ spark_w }} 22">
+          {%- for y in years_asc -%}
+            {%- assign h = y.size | times: 22 | divided_by: most | at_least: 2 -%}
+            <rect x="{{ forloop.index0 | times: 12 }}" y="{{ 22 | minus: h }}" width="9" height="{{ h }}" fill="#15171a"/>
+          {%- endfor -%}
+        </svg>{% else %}.{% endif %}</p>
+    </div>
+  </header>
+
+  <nav class="filters" aria-label="Areas">
+    <a href="{{ '/archive/' | relative_url }}"{% unless page.area %} aria-current="page"{% endunless %}>All · {{ all_essays.size }}</a>
+    {%- assign filter_areas = site.data.areas | sort: "archive_order" %}
+    {%- for area in filter_areas %}
+    {%- assign n = all_essays | where_exp: "p", "p.categories.first == area.slug" | size %}
+    <a href="{{ '/category/' | append: area.slug | append: '/' | relative_url }}"{% if page.area == area.slug %} aria-current="page"{% endif %}>{{ area.short }} · {{ n }}</a>
+    {%- endfor %}
+  </nav>
+
+  {%- for year in by_year %}
+  <section class="year">
+    <div class="year__head">
+      <h2>{{ year.name }}</h2>
+      <span>{{ year.size }} essay{% if year.size != 1 %}s{% endif %}</span>
+    </div>
+    <div class="year__rows">
+      {%- for post in year.items %}
+      {%- assign area = site.data.areas | where: "slug", post.categories.first | first %}
+      <a class="essay-row plain" href="{{ post.url | relative_url }}">
+        <time class="essay-row__date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%m-%d" }}</time>
+        <span class="essay-row__sep" aria-hidden="true"> · </span>
+        <span class="essay-row__title hit">{{ post.title }}</span>
+        <span class="essay-row__area">{{ area.short }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endfor %}
+</div>

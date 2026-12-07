@@ -1,6 +1,13 @@
-- link: //x.com/RandallSPQR
-  icon: icon-twitter
-- link: //github.com/RandallSPQR
-  icon: icon-github
-- link: /feed
-  icon: icon-rss2
+# The links in the footer, in order.
+- name: Email
+  link: mailto:contact@randallbennington.com
+- name: X
+  link: https://x.com/RandallSPQR
+- name: GitHub
+  link: https://github.com/RandallSPQR
+- name: Substack
+  link: https://substack.com/@randallspqr
+- name: Threads
+  link: https://www.threads.com/@randallspqr
+- name: RSS
+  link: /feed.xml

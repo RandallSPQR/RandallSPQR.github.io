@@ -1,0 +1,581 @@
+@use "settings" as *;
+
+// Essay page. Text column up to 720px, margin column 240 to 320px, 64px
+// between them. Sidenotes and margin figures float out into the margin.
+
+.post-head {
+  padding: 96px 0 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 980px;
+
+  @include phone { padding: 44px 0 32px; gap: 16px; }
+}
+
+.post-head__label {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  @include label;
+
+  .mark { width: 16px; height: 16px; }
+  a { text-decoration: none; }
+
+  @include phone {
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+
+    .mark { width: 14px; height: 14px; }
+  }
+}
+
+.post-head__title {
+  margin: 0;
+  font-family: $display-font;
+  font-weight: 400;
+  font-size: clamp(38px, 5vw, 72px);
+  line-height: 1.05;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+
+  @include phone { font-size: 35px; line-height: 1.08; }
+}
+
+.post-head__subtitle {
+  margin: 0;
+  font-style: italic;
+  font-size: 24px;
+  line-height: 1.35;
+
+  @include phone { font-size: 20px; }
+}
+
+.prose {
+  --margin-w: clamp(#{$margin-min}, calc(100vw - #{2 * $gutter + $margin-gap + $text-max + 16px}), #{$margin-max});
+  --text-w: min(#{$text-max}, calc(100vw - #{2 * $gutter + $margin-gap + 16px} - var(--margin-w)));
+  // Where the masthead bar starts, and where the text column starts.
+  --page-left: max(#{$gutter}, calc((100vw - #{$page-max}) / 2));
+  --text-left: max(#{$gutter}, calc((100vw - #{$page-max}) / 2 + #{$gutter}));
+
+  max-width: var(--text-w);
+  font-size: 21px;
+  line-height: 1.55;
+  counter-reset: sidenote-counter;
+
+  @media (max-width: $notes-inline) {
+    --text-w: #{$text-max};
+  }
+
+  @include phone {
+    --page-left: #{$gutter-phone};
+    --text-left: #{$gutter-phone};
+    font-size: 19px;
+  }
+
+  > * { margin-top: 0; margin-bottom: 26px; }
+  > *:last-child { margin-bottom: 0; }
+
+  @include phone {
+    > * { margin-bottom: 20px; }
+  }
+
+  p { text-wrap: pretty; }
+
+  // Headings. Essays imported from Substack open sections with a
+  // first-level heading; essays written here start at the second level.
+  // Either way the top level in use gets the section style.
+  h1, h2, h3, h4, h5, h6 {
+    font-family: $display-font;
+    font-weight: 400;
+    overflow-wrap: break-word;
+  }
+
+  h1, h2 {
+    margin: 54px 0 26px;
+    font-size: 40px;
+    line-height: 1.1;
+  }
+
+  h3, &:has(> h1) > h2 {
+    margin: 40px 0 20px;
+    font-size: 28px;
+    line-height: 1.15;
+  }
+
+  h4, h5, h6, &:has(> h1) > h3 {
+    margin: 36px 0 16px;
+    @include label(15px, 0.22em, 600);
+    line-height: 1.4;
+  }
+
+  @include phone {
+    h1, h2 { margin: 36px 0 20px; font-size: 29px; }
+    h3, &:has(> h1) > h2 { margin: 30px 0 16px; font-size: 23px; }
+  }
+
+  > :first-child { margin-top: 0; }
+
+  hr {
+    border: 0;
+    height: $rule-row;
+    background: $ink;
+    margin: 38px 0;
+  }
+  hr.thick { height: $rule-heavy; }
+
+  // Section opener: the first words in spaced capitals.
+  .newthought {
+    font-family: $display-font;
+    font-size: 17px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+
+    @include phone { font-size: 15px; letter-spacing: 0.18em; }
+  }
+
+  // Drop cap
+  .dropcap::first-letter,
+  .dropcap-simple::first-letter {
+    float: left;
+    font-family: $display-font;
+    font-weight: 300;
+    font-size: 92px;
+    line-height: 0.82;
+    padding: 8px 12px 0 0;
+    text-transform: uppercase;
+  }
+
+  // Emphasis: bold, small capitals, italic, highlight.
+  .smallcaps, .acronym {
+    font-family: $display-font;
+    font-size: 15px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .acronym { letter-spacing: 0.08em; }
+
+  strong.emphasis-1 { font-weight: 600; }
+  em.emphasis-2 { font-style: italic; }
+  .emphasis-3 {
+    font-family: $display-font;
+    font-size: 15px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .emphasis-4 { background: $highlight; padding: 1px 4px; }
+
+  mark { background: $highlight; color: $ink; padding: 1px 4px; }
+
+  kbd {
+    font-family: $code-font;
+    font-size: 15px;
+    border: 1px solid $ink;
+    padding: 1px 6px;
+  }
+
+  // Lists
+  ul, ol { padding-left: 22px; }
+  ul { list-style: square; }
+  li { margin-bottom: 4px; }
+  li > p { margin: 0 0 4px; }
+  li > ul, li > ol { margin: 4px 0 0; }
+
+  dl { margin-top: 8px; }
+  dt {
+    @include label(15px, 0.16em, 600);
+    line-height: 1.5;
+    margin-top: 10px;
+  }
+  dd { margin: 4px 0 6px; }
+
+  // Quotes. A block quote is indented four units. No rule, no box.
+  blockquote {
+    margin-left: 48px;
+    margin-right: 0;
+    font-style: italic;
+    font-size: 23px;
+    line-height: 1.4;
+
+    p { margin: 0 0 14px; }
+    p:last-child { margin-bottom: 0; }
+    em, i { font-style: normal; }
+
+    footer {
+      font-family: $display-font;
+      font-style: normal;
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding-top: 12px;
+
+      cite { font-style: normal; }
+    }
+
+    @include phone { margin-left: 24px; font-size: 20px; }
+  }
+
+  .epigraph blockquote { margin-left: 0; font-size: 21px; line-height: 1.45; }
+
+  .pullquote {
+    border-top: $rule-heavy solid $ink;
+    border-bottom: $rule-heavy solid $ink;
+    padding: 22px 0 18px;
+    font-family: $display-font;
+    font-weight: 300;
+    font-size: 36px;
+    line-height: 1.2;
+
+    @include phone { font-size: 28px; }
+  }
+
+  // Reading note: a boxed aside in the main column.
+  .reading-note {
+    border-top: $rule-heavy solid $ink;
+    border-bottom: $rule-heavy solid $ink;
+    padding: 14px 0;
+
+    > :first-child { margin-top: 0; }
+    > :last-child { margin-bottom: 0; }
+  }
+
+  // Figures and images in the text column
+  figure { margin-left: 0; margin-right: 0; }
+  figure img { display: block; }
+  p > img, p > a > img { display: block; }
+
+  figcaption {
+    font-size: 16px;
+    line-height: 1.45;
+    color: $margin-text;
+    padding-top: 10px;
+    max-width: $text-max;
+
+    @include phone { font-size: 15px; }
+  }
+
+  // A full-width figure leaves the text column and runs to the right edge
+  // of the window, like the bar under the masthead.
+  figure.fullwidth {
+    width: calc(100vw - var(--page-left));
+    max-width: none;
+    margin-left: calc(var(--page-left) - var(--text-left));
+    margin-top: 56px;
+    margin-bottom: 56px;
+
+    img { width: 100%; }
+
+    @include phone { margin-top: 28px; margin-bottom: 28px; }
+  }
+
+  // Tables: rules above and below, a hairline between rows.
+  .table-wrapper { overflow-x: auto; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 17px;
+    border-top: $rule-heavy solid $ink;
+    border-bottom: $rule-heavy solid $ink;
+
+    @include phone { display: block; overflow-x: auto; }
+  }
+  thead tr { border-bottom: $rule-row solid $ink; }
+  tbody tr + tr { border-top: $rule-row solid $hairline; }
+  th, td { padding: 9px 20px 9px 0; text-align: left; vertical-align: top; }
+  th {
+    @include label(12px, 0.2em, 600);
+    line-height: 1.6;
+  }
+  th.r, td.r, td.number { text-align: right; }
+  th.c, td.c { text-align: center; }
+  caption {
+    caption-side: bottom;
+    text-align: left;
+    font-size: 16px;
+    color: $margin-text;
+    padding-top: 10px;
+  }
+
+  // Code
+  code {
+    font-family: $code-font;
+    font-size: 0.78em;
+    background: $code-ground;
+    padding: 1px 5px;
+    overflow-wrap: break-word;
+  }
+
+  pre {
+    font-family: $code-font;
+    font-size: 15px;
+    line-height: 1.55;
+    background: $code-ground;
+    border-top: $rule-heavy solid $ink;
+    padding: 16px 18px;
+    overflow-x: auto;
+
+    code { font-size: inherit; background: none; padding: 0; }
+  }
+  .highlight { background: none; margin-left: 0; margin-right: 0; }
+  .highlight pre { margin: 0; }
+
+  // Math
+  .mathblock { overflow-x: auto; }
+
+  // Embeds
+  .embed-container {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border: $rule-heavy solid $ink;
+
+    iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    &[style*="--embed-height"] { aspect-ratio: auto; height: var(--embed-height); }
+    &.fullwidth { width: calc(100vw - var(--page-left)); margin-left: calc(var(--page-left) - var(--text-left)); border-right: 0; }
+  }
+
+  .tweet-embed { max-width: 550px; }
+  .twitter-tweet { margin-left: 0; font-style: normal; font-size: 17px; }
+
+  .substack-embed { border: $rule-heavy solid $ink; }
+  .substack-link { display: block; text-decoration: none; }
+  .substack-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px;
+  }
+  .substack-icon { flex: none; display: flex; }
+  .substack-content { flex: 1 1 0; min-width: 0; }
+  .substack-title {
+    font-family: $display-font;
+    font-size: 23px;
+    line-height: 1.15;
+  }
+  .substack-url {
+    font-family: $display-font;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: $grey;
+    overflow-wrap: anywhere;
+    padding-top: 4px;
+  }
+  .substack-arrow { flex: none; font-family: $display-font; }
+  .substack-link:hover .substack-title,
+  .substack-link:focus-visible .substack-title {
+    text-decoration: underline;
+    text-decoration-color: $orange;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+
+  // Folds
+  details, .collapse-section {
+    border-top: $rule-heavy solid $ink;
+    border-bottom: $rule-row solid $ink;
+    padding: 12px 0;
+  }
+  summary, .collapse-header {
+    display: block;
+    @include label(15px, 0.2em, 600);
+    line-height: 1.6;
+    cursor: pointer;
+  }
+  summary { display: list-item; }
+  .collapse-toggle { position: absolute; opacity: 0; pointer-events: none; }
+  .collapse-icon {
+    display: inline-block;
+    font-size: 11px;
+    padding-right: 8px;
+    transition: transform 0.15s;
+  }
+  .collapse-content {
+    display: none;
+    padding-top: 12px;
+
+    > :last-child { margin-bottom: 0; }
+  }
+  .collapse-toggle:checked ~ .collapse-content { display: block; }
+  .collapse-toggle:checked ~ .collapse-header .collapse-icon { transform: rotate(90deg); }
+  .collapse-header:hover .collapse-title,
+  .collapse-toggle:focus-visible ~ .collapse-header .collapse-title,
+  summary:hover, summary:focus-visible {
+    text-decoration: underline;
+    text-decoration-color: $orange;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+  summary:focus-visible { outline: none; }
+
+  // An outside link carries a small arrow.
+  a[data-link-icon]::after {
+    content: "\2197";
+    font-family: $display-font;
+    font-size: 13px;
+    padding-left: 3px;
+    display: inline-block;
+    text-decoration: none;
+  }
+
+  .sparkline, [data-sparkline] { vertical-align: -3px; margin: 0 4px; }
+}
+
+// Sidenotes and margin notes
+.sidenote,
+.marginnote {
+  float: right;
+  clear: right;
+  width: var(--margin-w);
+  margin: 4px calc(-1 * (var(--margin-w) + #{$margin-gap})) 14px 0;
+  font-family: $body-font;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+  color: $margin-text;
+  position: relative;
+
+  code { font-size: 13px; }
+  img { display: block; margin-bottom: 8px; }
+  img + br { display: none; }
+}
+
+// Notes inside an indented block still line up with the margin column.
+.prose blockquote .sidenote,
+.prose blockquote .marginnote { margin-right: calc(-1 * (var(--margin-w) + #{$margin-gap})); }
+
+.sidenote-number { counter-increment: sidenote-counter; }
+
+.sidenote-number::after,
+.sidenote::before {
+  font-family: $display-font;
+  font-weight: 600;
+  font-size: 13px;
+  font-style: normal;
+}
+
+.sidenote-number::after {
+  content: counter(sidenote-counter);
+  position: relative;
+  top: -0.6em;
+  padding-left: 2px;
+  line-height: 0;
+}
+
+.sidenote::before {
+  content: counter(sidenote-counter);
+  padding-right: 8px;
+}
+
+input.margin-toggle {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+label.margin-toggle:not(.sidenote-number) { display: none; }
+
+// Below this width there is no margin column. The number is underlined in
+// orange and opens the note under its paragraph, between two hairlines.
+@media (max-width: $notes-inline) {
+  label.margin-toggle { cursor: pointer; }
+
+  label.margin-toggle:not(.sidenote-number) {
+    display: inline-block;
+    font-family: $display-font;
+    font-weight: 700;
+    padding: 6px 6px;
+    margin: -6px 0;
+    text-decoration: underline;
+    text-decoration-color: $orange;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .sidenote-number::after {
+    font-weight: 700;
+    font-size: 12px;
+    display: inline-block;
+    line-height: 1;
+    padding: 12px 8px;
+    margin: -12px -4px;
+    text-decoration: underline;
+    text-decoration-color: $orange;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .sidenote,
+  .marginnote {
+    display: none;
+    float: none;
+    clear: both;
+    width: auto;
+    margin: 12px 0;
+    border-top: $rule-row solid $ink;
+    border-bottom: $rule-row solid $ink;
+    padding: 12px 0 12px 20px;
+  }
+
+  .sidenote::before { font-weight: 700; font-size: 12px; }
+
+  .margin-toggle:checked + .sidenote,
+  .margin-toggle:checked + .marginnote { display: block; }
+
+  input.margin-toggle:focus-visible + .sidenote,
+  input.margin-toggle:focus-visible + .marginnote { display: block; }
+
+  // A figure that sat in the margin drops into the text column.
+  .marginnote:has(img) {
+    display: block;
+    border: 0;
+    padding: 0;
+    font-size: 15px;
+  }
+  label.margin-toggle:not(.sidenote-number):has(+ input + .marginnote img) { display: none; }
+}
+
+// Previous and next
+.post-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+  gap: 24px 48px;
+  padding: 48px 0 56px;
+
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-top: $rule-heavy solid $ink;
+    padding-top: 14px;
+  }
+
+  .post-nav__title {
+    font-family: $display-font;
+    font-size: 25px;
+    line-height: 1.15;
+  }
+
+  @include phone {
+    gap: 0;
+    padding: 32px 0 36px;
+
+    a { gap: 4px; padding: 14px 0; }
+    .post-nav__title { font-size: 22px; }
+  }
+}
+
+// Plain page (About and the like)
+.page-body { padding-bottom: 80px; }

@@ -1,0 +1,31 @@
+# The four areas of writing. An essay belongs to one through `categories:` in
+# its front matter. Posts in any other category are left out of the home page
+# lists and the archive.
+# name:  as written on the home page
+# short: as written in the archive
+# tag:   the one word used in the label above an essay's title
+# archive_order: position in the archive's row of filters
+- slug: trust-society-ai
+  archive_order: 1
+  name: "Trust, Society & AI"
+  short: "Trust, Society & AI"
+  tag: "Trust"
+  line: "How trust forms, erodes and collapses, from small kin groups to digital crowds."
+- slug: simulation-models
+  archive_order: 4
+  name: "Simulation & Model-Building"
+  short: "Simulation & Models"
+  tag: "Simulation"
+  line: "Models of trust networks, belief propagation and betrayal cascades, including EthosSim."
+- slug: myths-narratives
+  archive_order: 2
+  name: "Myths, Stories & Narrative Pattern"
+  short: "Myths & Narrative"
+  tag: "Myths"
+  line: "The deep structure of stories, and how myths encode trust, authority and cooperation."
+- slug: media-culture
+  archive_order: 3
+  name: "The Culture of Media and Advertising"
+  short: "Media & Advertising"
+  tag: "Media"
+  line: "Identity, status signaling, archetypes and social scripts."

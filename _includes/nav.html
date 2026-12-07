@@ -1,0 +1,8 @@
+{%- comment -%}`section` is set by each layout or page: writing, media or none.{%- endcomment -%}
+{%- assign section = page.section | default: layout.section -%}
+<nav class="nav {{ include.class }}" aria-label="Site">
+  <a href="{{ '/archive/' | relative_url }}"{% if section == 'writing' %} aria-current="page"{% endif %}>Writing</a>
+  <a href="{{ '/#program' | relative_url }}">Research</a>
+  <a href="{{ '/media/' | relative_url }}"{% if section == 'media' %} aria-current="page"{% endif %}>Media</a>
+  <a class="nav__subscribe" href="{{ site.substack_url }}/subscribe">Subscribe</a>
+</nav>

@@ -1,11 +1,25 @@
-<!--- Header and nav template site-wide -->
-<header>
-    <nav class="group">
-	<a href="{{site.baseurl}}/" class="nav-home"><img class="badge" src="{{site.baseurl}}/assets/img/badge_1.png" alt="RB"></a>
-
-	<a href="{{site.baseurl}}/category/trust-society-ai">Trust & AI</a>
-	<a href="{{site.baseurl}}/category/simulation-models">Simulations</a>
-	<a href="{{site.baseurl}}/category/myths-narratives">Myths</a>
-	<a href="{{site.baseurl}}/category/media-culture">Media</a>
-	</nav>
+{%- if page.home %}
+<header class="masthead masthead--home">
+  <div class="bleed-right">
+    <a class="masthead__name" href="{{ '/' | relative_url }}"><span>Randall</span> <span>Bennington</span></a>
+    <div class="masthead__bar" aria-hidden="true"></div>
+    <div class="masthead__bar masthead__bar--second" aria-hidden="true"></div>
+  </div>
+  <div class="wrap">
+    {% include nav.html class="nav--home" %}
+  </div>
 </header>
+{%- else %}
+<header class="masthead masthead--inner">
+  <div class="bleed-right">
+    <div class="masthead__row">
+      <a class="masthead__name" href="{{ '/' | relative_url }}">{% include mark.html size=34 %}<span>Randall Bennington</span></a>
+      {% include nav.html %}
+    </div>
+    <div class="masthead__bar" aria-hidden="true"></div>
+  </div>
+  <div class="wrap">
+    {% include nav.html class="nav--inner-phone" %}
+  </div>
+</header>
+{%- endif %}

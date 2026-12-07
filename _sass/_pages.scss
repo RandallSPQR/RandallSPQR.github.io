@@ -1,0 +1,616 @@
+@use "settings" as *;
+
+// ---------- Home ----------
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 48px;
+  padding: 96px 0;
+
+  @include phone {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    padding: 40px 0 0;
+  }
+}
+
+.question {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  @include phone { flex: none; gap: 18px; padding-bottom: 44px; }
+}
+
+.question__headline {
+  margin: 0;
+  font-family: $display-font;
+  font-weight: 400;
+  font-size: clamp(36px, 4.5vw, 64px);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+
+  @include phone { font-size: 33px; line-height: 1.1; }
+}
+
+.bio {
+  column-count: 2;
+  column-gap: 48px;
+  column-width: 260px;
+  text-wrap: pretty;
+
+  p { margin: 0 0 14px; }
+  p:last-child { margin-bottom: 0; }
+
+  @include phone {
+    column-count: 1;
+    line-height: 1.55;
+
+    p { margin-bottom: 18px; }
+  }
+}
+
+// Key strip: the legend for the marks, drawn as ornament. The irregular
+// sizes are deliberate.
+.key-strip {
+  flex: 0 0 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+
+  > * { flex: none; }
+  .k-pair { display: flex; gap: 12px; }
+  .k-pair > * { flex: 0 0 18px; height: 18px; }
+  .k-open { border: 3px solid $ink; }
+  .k-half { border: 3px solid $ink; background: linear-gradient(to top, $green 50%, transparent 50%); }
+  .k-full { background: $green; }
+  .k-round { border-radius: 50%; }
+  .k-line { height: 6px; background: $ink; }
+  .k-closed { background: $purple; }
+  .k-1 { height: 48px; }
+  .k-4 { height: 72px; }
+  .k-5 { height: 48px; }
+  .k-6 { height: 144px; }
+  .k-10 { height: 48px; }
+
+  // On a phone the strip turns on its side and runs across the page.
+  @include phone {
+    flex: none;
+    flex-direction: row;
+    gap: 8px;
+    height: 32px;
+
+    .k-pair { flex: 0 0 12px; flex-direction: column; gap: 8px; }
+    .k-pair > * { flex: 0 0 12px; height: 12px; }
+    .k-half { background: linear-gradient(to right, $green 50%, transparent 50%); }
+    .k-line { flex: 0 0 4px; height: auto; }
+    .k-1 { flex: 0 0 32px; height: auto; }
+    .k-4 { flex: 0 0 48px; height: auto; }
+    .k-5 { flex: 0 0 32px; height: auto; }
+    .k-6 { flex: 1 1 0; height: auto; }
+    .k-10 { flex: 0 0 32px; height: auto; }
+  }
+}
+
+.topics {
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+
+  .label { padding-bottom: 18px; }
+
+  @include phone {
+    flex: none;
+    padding: 44px 0 48px;
+
+    .label { padding-bottom: 14px; }
+  }
+}
+
+.topic {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 0;
+  border-top: $rule-heavy solid $ink;
+
+  &:last-child { padding-bottom: 0; }
+
+  .topic__name {
+    font-family: $display-font;
+    font-size: 25px;
+    line-height: 1.15;
+  }
+  .topic__line { font-size: 16px; }
+
+  @include phone {
+    gap: 4px;
+    padding: 16px 0;
+
+    .topic__name { font-size: 22px; }
+  }
+}
+
+// The Trust in Society band
+.program {
+  background: $ink;
+  color: $paper;
+
+  a { color: $paper; }
+}
+
+.program__inner {
+  padding-top: 72px;
+  padding-bottom: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+
+  @include phone { padding-top: 44px; padding-bottom: 48px; gap: 24px; }
+}
+
+.program__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 48px;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  h2 {
+    margin: 0;
+    font-family: $display-font;
+    font-weight: 300;
+    font-size: 48px;
+    line-height: 1;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  p { margin: 0; font-size: 17px; max-width: 520px; }
+
+  @include phone {
+    h2 { font-size: 25px; line-height: 1.1; }
+    p { font-size: 16px; line-height: 1.55; }
+  }
+}
+
+// One mark for each study. The grid is sized from the number of entries.
+.studies {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  gap: 12px;
+
+  @include phone {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+.study {
+  display: block;
+  aspect-ratio: 1;
+  border: 3px solid $paper;
+
+  &--fides { border-radius: 50%; }
+  &--progress { background: linear-gradient(to top, $green 50%, transparent 50%); }
+  &--done { background: $green; }
+  &--closed { background: $purple; }
+}
+
+a.study:hover,
+a.study:focus-visible {
+  outline: 3px solid $orange;
+  outline-offset: 3px;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 28px 48px;
+  border-top: $rule-heavy solid $paper;
+  padding-top: 28px;
+
+  h3 {
+    margin: 0 0 8px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    font-family: $display-font;
+    font-weight: 400;
+    font-size: 25px;
+    letter-spacing: 0.04em;
+  }
+  h3 span {
+    display: block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid $paper;
+  }
+  .projects__fides h3 span { border-radius: 50%; }
+  p { margin: 0; font-size: 17px; }
+
+  @include phone {
+    gap: 20px;
+    padding-top: 24px;
+
+    h3 { font-size: 22px; }
+    p { font-size: 16px; }
+  }
+}
+
+.program .button { align-self: flex-start; }
+
+// Featured and recent writing
+.writing {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 56px 48px;
+  padding: 88px 0 80px;
+
+  @include phone { gap: 44px; padding: 44px 0 48px; }
+}
+
+.featured,
+.recent {
+  display: flex;
+  flex-direction: column;
+}
+
+.featured {
+  border-top: $rule-opener solid $ink;
+  padding-top: 18px;
+
+  .label {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding-bottom: 14px;
+  }
+
+  > a {
+    font-family: $display-font;
+    font-size: 27px;
+    line-height: 1.15;
+    padding: 16px 0;
+    border-top: $rule-row solid $ink;
+
+    &:last-child { border-bottom: $rule-row solid $ink; }
+  }
+
+  @include phone {
+    > a { font-size: 22px; padding: 14px 0; }
+  }
+}
+
+.recent {
+  border-top: $rule-heavy solid $ink;
+  padding-top: 27px;
+
+  .label { padding-bottom: 14px; }
+
+  .recent__row {
+    display: flex;
+    gap: 24px;
+    align-items: baseline;
+    padding: 15px 0;
+    border-top: $rule-row solid $ink;
+  }
+  .recent__row:last-of-type { border-bottom: $rule-row solid $ink; }
+
+  .recent__date {
+    flex: 0 0 104px;
+    font-family: $display-font;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    color: $grey;
+  }
+  .recent__title { font-size: 20px; }
+
+  .recent__all {
+    align-self: flex-start;
+    margin-top: 22px;
+    @include label(14px, 0.22em, 600);
+
+    @include phone { padding: 14px 0; margin-top: 8px; }
+  }
+
+  @include phone {
+    padding-top: 18px;
+
+    .recent__row { gap: 16px; padding: 13px 0; }
+    .recent__date { flex-basis: 92px; font-size: 12px; }
+    .recent__title { font-size: 19px; }
+  }
+}
+
+// Media on the home page and the grid on the media page
+.home-media {
+  border-top: $rule-opener solid $ink;
+  padding: 18px 0 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  @include phone { padding-bottom: 48px; }
+}
+
+.home-media__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 48px;
+  justify-content: space-between;
+  align-items: baseline;
+
+  p { margin: 0; font-size: 17px; max-width: 560px; }
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 36px 48px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  .card__preview {
+    display: block;
+    aspect-ratio: 3 / 2;
+    border: $rule-heavy solid $ink;
+    overflow: hidden;
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  }
+  .card__meta {
+    font-family: $display-font;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: $grey;
+  }
+  .card__title {
+    font-family: $display-font;
+    font-size: 23px;
+    line-height: 1.15;
+  }
+  .card__line { font-size: 16px; }
+}
+
+// ---------- Archive ----------
+
+.archive-head {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 24px 64px;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  > div { display: flex; flex-direction: column; gap: 14px; }
+
+  .sparkline { vertical-align: -3px; margin: 0 4px; }
+}
+
+.year {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 64px;
+  align-items: flex-start;
+  padding: 0 0 64px;
+
+  @include phone { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0; padding-bottom: 36px; }
+}
+
+.year__head {
+  flex: 0 0 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  h2 {
+    margin: 0;
+    font-family: $display-font;
+    font-weight: 300;
+    font-size: 64px;
+    line-height: 0.9;
+  }
+  span {
+    font-family: $display-font;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: $grey;
+  }
+
+  @include phone {
+    flex: none;
+    flex-direction: row;
+    gap: 14px;
+    align-items: baseline;
+    padding-bottom: 10px;
+
+    h2 { font-size: 46px; line-height: 1; }
+    span { font-size: 11px; }
+  }
+}
+
+.year__rows {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-bottom: $rule-row solid $ink;
+
+  @include phone { flex: none; border-bottom: 0; }
+}
+
+.essay-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  align-items: baseline;
+  padding: 13px 0;
+  border-top: $rule-row solid $hairline;
+
+  &:first-child { border-top-color: $ink; }
+
+  .essay-row__date {
+    flex: 0 0 64px;
+    font-family: $display-font;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    color: $grey;
+  }
+  .essay-row__title { flex: 999 1 380px; font-size: 21px; line-height: 1.3; }
+  .essay-row__area {
+    flex: 0 0 210px;
+    font-family: $display-font;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: $grey;
+  }
+  .essay-row__sep { display: none; }
+
+  // Two lines: date and area above, title below.
+  @include phone {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    gap: 3px 0;
+    padding: 12px 0;
+    min-height: 44px;
+
+    .essay-row__date,
+    .essay-row__area,
+    .essay-row__sep { font-size: 11px; letter-spacing: 0.16em; }
+    .essay-row__sep {
+      display: inline;
+      font-family: $display-font;
+      color: $grey;
+      white-space: pre;
+    }
+    .essay-row__title { grid-row: 2; grid-column: 1 / -1; font-size: 19px; }
+  }
+}
+
+// ---------- Media ----------
+
+.latest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px 64px;
+  align-items: flex-start;
+  border-top: $rule-opener solid $ink;
+  padding: 20px 0 72px;
+
+  @include phone { padding-bottom: 48px; }
+}
+
+.latest__stage {
+  flex: 999 1 620px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.latest__frame {
+  aspect-ratio: 16 / 10;
+  border: $rule-heavy solid $ink;
+  overflow: hidden;
+
+  iframe, img { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
+
+  @include phone { aspect-ratio: 3 / 4; }
+}
+
+.latest__info {
+  flex: 1 1 280px;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  h2 {
+    margin: 0;
+    font-family: $display-font;
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1.08;
+  }
+  p { margin: 0; font-size: 17px; }
+  .latest__subtitle { font-style: italic; font-size: 21px; line-height: 1.35; }
+
+  @include phone {
+    max-width: none;
+
+    h2 { font-size: 29px; }
+  }
+}
+
+.earlier {
+  border-top: $rule-heavy solid $ink;
+  padding: 20px 0 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  .card-grid { gap: 44px 48px; }
+  .card { gap: 10px; }
+  .card__title { font-size: 24px; }
+}
+
+[hidden] { display: none !important; }
+
+// ---------- Not found ----------
+
+.not-found {
+  padding: 144px 0 168px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px 96px;
+  align-items: center;
+
+  @include phone { padding: 56px 0 72px; gap: 36px; }
+}
+
+.not-found__square {
+  flex: 0 0 240px;
+  height: 240px;
+  border: $rule-opener solid $ink;
+
+  @include phone { flex-basis: 120px; height: 120px; }
+}
+
+.not-found__text {
+  flex: 999 1 480px;
+  min-width: 0;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  h1 {
+    margin: 0;
+    font-family: $display-font;
+    font-weight: 400;
+    font-size: clamp(32px, 4vw, 54px);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  @include phone {
+    flex-basis: auto;
+
+    h1 { font-size: 29px; }
+  }
+}

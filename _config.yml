@@ -1,8 +1,9 @@
 baseurl:
+url: https://randallbennington.com
 title: Randall Bennington
 subtitle: Trust, AI & Cultural Patterns
 author: Randall Bennington
-simple_search: http://google.com/search
+email: contact@randallbennington.com
 description: Essays on trust, AI, and cultural patterns by Randall Bennington
 name: tufte
 markdown: kramdown
@@ -10,12 +11,40 @@ markdown_ext: "markdown,mkdown,mkdn,mkd,md"
 permalink: /articles/:short_year/:title
 timezone: America/New_York
 excerpt_separator: <!--more-->  # you can specify your own separator, of course.
+
+# --- Site wording and addresses that are expected to change ---
+
+# The Substack. The nav's Subscribe link and the signup form both use it.
+substack_url: https://trustinsociety.substack.com
+
+# The boundary file for agents. Empty for now. When it is set, the agent
+# strip shows "READ <address> FIRST" as its first phrase.
+terminus_url:
+
+# The button under the row of study marks on the home page. Change both
+# lines to trustinsociety.com when that site exists.
+record_label: The full record is on GitHub
+record_url: https://github.com/RandallSPQR
+
+# Featured writing on the home page, in order. Each entry is the end of a
+# post's address.
+featured:
+  - im-just-a-guy-said-the-stag-to-the
+  - the-taste-of-artificial-attention
+  - beyond-the-order-of-love-how-tragedy
+  - lying-eyes
+  - lying-eyes-part-2
+
+sass:
+  style: compressed
+
 exclude:
   - Gemfile
   - Gemfile.lock
   - Rakefile
   - UploadToGithub.Rakefile
   - README.md
+  - LICENSE
   - scripts/
   - sparklines-master/
   - sparklines-master.zip
@@ -24,6 +53,7 @@ exclude:
   - color_swatch_1.webp
   - color_swatch_2.jpeg
   - .claude/
+  - vendor/
 post:
   template: _post.txt
   extension: md

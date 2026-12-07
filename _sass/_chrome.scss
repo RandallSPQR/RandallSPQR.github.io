@@ -1,0 +1,230 @@
+@use "settings" as *;
+
+// Agent strip: the ink band at the very top.
+.agent-strip {
+  background: $ink;
+  color: $paper;
+  padding: 14px $gutter;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  align-items: center;
+  @include label(13px, 0.22em, 400);
+
+  strong { font-weight: 700; }
+  a { color: $paper; }
+  svg { display: block; flex: 0 0 18px; }
+
+  @include phone {
+    padding: 12px $gutter-phone;
+    gap: 2px 12px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    line-height: 1.5;
+
+    svg { flex-basis: 16px; width: 16px; height: 16px; }
+    a { display: inline-block; padding: 14px 0; margin: -14px 0; }
+  }
+}
+
+.agent-strip__phrases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+
+  @include phone {
+    flex: 1 1 0;
+    gap: 0 0.6em;
+
+    > *:not(:last-child)::after { content: " ·"; }
+  }
+}
+
+// Masthead, home: the name set large, a 12px bar that runs off the right
+// edge, then a 3px bar at 62% width.
+.masthead--home {
+  padding-top: 96px;
+
+  .masthead__name {
+    display: block;
+    font-family: $display-font;
+    font-weight: 300;
+    font-size: clamp(30px, 5.4vw, 78px);
+    line-height: 1;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding-bottom: 20px;
+
+    span { display: inline-block; }
+  }
+
+  .masthead__bar { height: $rule-opener; background: $ink; }
+  .masthead__bar--second { height: $rule-heavy; margin-top: 6px; width: 62%; }
+
+  @include phone {
+    padding-top: 44px;
+
+    .masthead__name {
+      font-size: 31px;
+      line-height: 1.25;
+      letter-spacing: 0.22em;
+      padding-bottom: 12px;
+
+      span { display: block; }
+    }
+    .masthead__bar { height: 8px; }
+    .masthead__bar--second { height: 2px; margin-top: 5px; width: 58%; }
+  }
+}
+
+// Masthead, inner pages: mark, name and nav on one line over a 6px bar.
+.masthead--inner {
+  padding-top: 40px;
+
+  .masthead__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 48px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 $gutter 16px 0;
+  }
+
+  .masthead__name {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    font-family: $display-font;
+    font-weight: 300;
+    font-size: 26px;
+    line-height: 1;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    svg { display: block; flex: 0 0 34px; }
+    > span { padding-top: 4px; }
+  }
+
+  .masthead__bar { height: $rule-masthead; background: $ink; }
+
+  @include phone {
+    padding-top: 0;
+
+    .masthead__row { padding: 0; }
+    .masthead__name {
+      gap: 12px;
+      font-size: 15px;
+      letter-spacing: 0.22em;
+      padding: 20px 0 14px;
+
+      svg { flex-basis: 24px; width: 24px; height: 24px; }
+      > span { padding-top: 3px; }
+    }
+    .masthead__bar { height: 5px; }
+  }
+}
+
+.masthead__name:hover,
+.masthead__name:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: $orange;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
+}
+
+// Nav: four items. The current page is bold. Subscribe is an orange block.
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 36px;
+  align-items: center;
+  @include label(14px, 0.22em, 400);
+
+  a { text-decoration: none; }
+  a:hover,
+  a:focus-visible {
+    text-decoration: underline;
+    text-decoration-color: $orange;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+  a[aria-current] { font-weight: 700; }
+
+  .nav__subscribe {
+    font-weight: 700;
+    background: $orange;
+    color: $paper;
+    padding: 11px 16px 8px;
+
+    &:hover,
+    &:focus-visible { text-decoration: none; background: $ink; }
+  }
+}
+
+.nav--home { gap: 10px 40px; padding-top: 22px; }
+
+// On a phone the nav is one row of four under the bar, 44px tall.
+.nav--inner-phone { display: none; }
+
+@include phone {
+  .masthead__row .nav { display: none; }
+
+  .nav--home,
+  .nav--inner-phone {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0;
+    justify-content: space-between;
+    padding-top: 0;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+
+    a { padding: 16px 0 13px; line-height: 15px; }
+    // White on orange stays bold and at least 14px.
+    .nav__subscribe { padding: 16px 10px 13px; font-size: 14px; letter-spacing: 0.08em; }
+  }
+}
+
+// Footer
+.footer {
+  border-top: $rule-heavy solid $ink;
+  padding: 24px 0 64px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  justify-content: space-between;
+  align-items: center;
+  @include label(13px, 0.18em, 400);
+
+  @include phone {
+    padding: 20px 0 40px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12px;
+  }
+}
+
+.footer__name {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+
+  svg { display: block; flex: 0 0 30px; }
+
+  @include phone { gap: 12px; }
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+
+  @include phone {
+    gap: 0 24px;
+
+    a { padding: 15px 0 12px; line-height: 17px; }
+  }
+}

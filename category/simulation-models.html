@@ -1,38 +1,7 @@
 ---
-layout: full-width
-title: Simulation & Model-Building
+layout: archive
+title: "Simulation & Model-Building"
 permalink: /category/simulation-models/
-nav_exclude: true
+area: simulation-models
+twin: archive
 ---
-
-<div class="category-page">
-  <h1 class="category-title">Simulation & Model-Building</h1>
-
-  <p class="category-description">
-    I build computational tools to model trust-networks, belief propagation, and betrayal cascades. EthosSim is my experimental lab for exploring how stories, incentives, and social roles shape group behavior—across families, cultures, corporations, and AI systems.
-  </p>
-
-  <ul class="content-listing">
-    {% assign category_posts = site.posts | where_exp: "post", "post.categories contains 'simulation-models'" %}
-
-    {% if category_posts.size > 0 %}
-      {% for post in category_posts %}
-        <li class="listing">
-          <hr class="slender">
-          <a href="{{ post.url | prepend: site.baseurl }}">
-            <h3 class="contrast">{{ post.title }}</h3>
-          </a>
-          {% if post.subtitle %}
-            <p class="subtitle"><em>{{ post.subtitle }}</em></p>
-          {% endif %}
-          <br><span class="smaller">{{ post.date | date: "%B %-d, %Y" }}</span>
-          <div>{{ post.content | strip_html | remove: '![' | remove: '](' | truncatewords: 50 }}</div>
-        </li>
-      {% endfor %}
-    {% else %}
-      <li class="listing">
-        <p><em>Posts coming soon. Articles will appear here once categorized.</em></p>
-      </li>
-    {% endif %}
-  </ul>
-</div>

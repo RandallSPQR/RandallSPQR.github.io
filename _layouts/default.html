@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   {% include head.html %}
   <body>
+    {% include agent-strip.html %}
     {% include header.html %}
-    <article class="group">
+    <main>
       {{ content }}
-    </article>
-    {% include print-footer.html %}
+    </main>
     {% include footer.html %}
   </body>
 </html>

@@ -1,38 +1,7 @@
 ---
-layout: full-width
-title: Myths, Stories & Narrative Pattern
+layout: archive
+title: "Myths, Stories & Narrative Pattern"
 permalink: /category/myths-narratives/
-nav_exclude: true
+area: myths-narratives
+twin: archive
 ---
-
-<div class="category-page">
-  <h1 class="category-title">Myths, Stories & Narrative Pattern</h1>
-
-  <p class="category-description">
-    I study the deep structures of stories: why cultures split between clay-creation vs. cosmic-egg, why Maui has charisma vs Radagast has charm, and why the moral geometry of <em>12 Angry Men</em> is the opposite of <em>The Thing</em>. My focus is how myths encode trust, fear, authority, and cooperation—and how those patterns still govern modern life.
-  </p>
-
-  <ul class="content-listing">
-    {% assign category_posts = site.posts | where_exp: "post", "post.categories contains 'myths-narratives'" %}
-
-    {% if category_posts.size > 0 %}
-      {% for post in category_posts %}
-        <li class="listing">
-          <hr class="slender">
-          <a href="{{ post.url | prepend: site.baseurl }}">
-            <h3 class="contrast">{{ post.title }}</h3>
-          </a>
-          {% if post.subtitle %}
-            <p class="subtitle"><em>{{ post.subtitle }}</em></p>
-          {% endif %}
-          <br><span class="smaller">{{ post.date | date: "%B %-d, %Y" }}</span>
-          <div>{{ post.content | strip_html | remove: '![' | remove: '](' | truncatewords: 50 }}</div>
-        </li>
-      {% endfor %}
-    {% else %}
-      <li class="listing">
-        <p><em>Posts coming soon. Articles will appear here once categorized.</em></p>
-      </li>
-    {% endif %}
-  </ul>
-</div>
