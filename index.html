@@ -54,7 +54,7 @@ twin: home
       {%- capture name %}{{ study.title }}. {{ study.project | capitalize }}, {{ status }}{% endcapture %}
       <li>
         {%- if study.url and study.url != "" %}
-        <a class="study study--{{ study.project }} study--{{ study.status }}" href="{{ study.url }}" title="{{ name | escape }}"><span class="visually-hidden">{{ name }}. On GitHub.</span></a>
+        <a class="study study--{{ study.project }} study--{{ study.status }}" href="{{ study.url }}" title="{{ name | escape }}"><span class="visually-hidden">{{ name }}. {% if study.url contains "github.com" %}On GitHub.{% else %}Opens the dataset.{% endif %}</span></a>
         {%- else %}
         <span class="study study--{{ study.project }} study--{{ study.status }}" role="img" aria-label="{{ name | escape }}" title="{{ name | escape }}"></span>
         {%- endif %}

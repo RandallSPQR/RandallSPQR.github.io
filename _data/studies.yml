@@ -1,17 +1,17 @@
 # Drives the row of marks on the home page. Newest first. Studies only: essays are not listed here.
 # project: terminus (drawn as a square) | fides (drawn as a circle)
 # status:  progress (half green) | done (full green) | closed (purple; it did not work)
-# url:     the study's GitHub repository. Leave empty to show the mark with no link.
+# url:     where the study lives (a GitHub repository, or a dataset). Leave empty to show the mark with no link.
 - title: "Trust scars in LLM trust games"
   project: fides
   status: progress
-  url: ""
+  url: "https://github.com/RandallSPQR/Agent-Hysteresis"   # private for now: make it public before launch
 - title: "Agent breach registry"
   project: terminus
   status: progress
-  url: ""
+  url: "https://huggingface.co/datasets/RandallSPQR/agent-hysteresis-registry-sources/tree/1b27dce036b6839a7656c77ee5afde2b95662a33"
 - title: "QUARRY"
-  project: terminus      # CONFIRM with Randall: project unknown
+  project: fides
   status: closed
   url: ""
 - title: "A consistency-trained weak monitor"
