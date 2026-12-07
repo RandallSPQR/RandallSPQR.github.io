@@ -35,7 +35,7 @@ The complementary principle is what I call Chesterton's Farm.
 
 > **Chesterton’s Farm** rests on a plain and simple principle, a principle which will probably be called a paradox. Where a certain institution or law exists - let us say a fruit tree - the abundance type of reformer goes up to it and says,” This branch no longer flowers or bears fruit, we should prune it away.” To which the traditionalist replies,” That branch once bore the most flowers and the sweetest fruit, I won’t let you cut it away.”
 > 
-> This paradox rests on the most elementary common sense: Lindy's Law tells us the longer something has existed, the longer it is likely to continue existing. Yet farms teach us a deeper truth—that renewal through pruning and allowing the land to rest actually creates the conditions for true flourishing. The most plentiful branches of fruit, ideas, technologies, or cultural phenomenons all flower in their earliest years. In later years, they leafily shade the young from the sun they need to flower themselves. The true paradox is that the greatest harvest follows not from preservation but from the deliberate removal of what once flourished but now impedes new life.{% sidenote 'sn-1' 'See original for footnote content' %}
+> This paradox rests on the most elementary common sense: Lindy's Law tells us the longer something has existed, the longer it is likely to continue existing. Yet farms teach us a deeper truth—that renewal through pruning and allowing the land to rest actually creates the conditions for true flourishing. The most plentiful branches of fruit, ideas, technologies, or cultural phenomenons all flower in their earliest years. In later years, they leafily shade the young from the sun they need to flower themselves. The true paradox is that the greatest harvest follows not from preservation but from the deliberate removal of what once flourished but now impedes new life.{% sidenote 'sn-1' "The Fruits of Kuhn was my alternative framing." %}
 
 Renewal, not mere conservation, is the path to flourishing. Where Chesterton's Fence warns against heedless destruction of tradition, Chesterton's Farm reminds us that cultivation—including strategic removal—is essential for continued abundance. The wisdom lies not in blindly preserving every branch because it once bore fruit, but in recognizing when yesterday's productivity has become today's obstacle to tomorrow's growth.
 
@@ -50,7 +50,3 @@ These contradictions reveal an important truth: outcomes emerge not from mechani
 Fences built for protection can become cages. Farms once thriving can turn barren if we refuse to cut away what no longer bears fruit. The difference between prosperity and decay isn’t whether we hold on or let go—it’s whether we have the wisdom to know which to do, and when.
 
 [![](https://substack-post-media.s3.amazonaws.com/public/images/e3640c40-0536-4d83-b083-255de9e487a9_3024x4032.jpeg)](https://substackcdn.com/image/fetch/$s_!A3gf!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe3640c40-0536-4d83-b083-255de9e487a9_3024x4032.jpeg)
-
-[1](#footnote-anchor-1)
-
-The Fruits of Kuhn was my alternative framing.

@@ -1,0 +1,78 @@
+---
+layout: default
+title: Media
+section: media
+permalink: /media/
+twin: media
+---
+{%- assign latest = site.data.media | first -%}
+{%- assign types = site.data.media | map: "type" | uniq -%}
+<div class="wrap">
+  <header class="page-head">
+    <h1 class="page-head__title">Media</h1>
+    <p class="page-head__lede">Artifacts I have published: interactive pieces, visualizations and tools. Each one opens in the page.</p>
+  </header>
+
+  {%- if types.size > 1 %}
+  <nav class="filters" aria-label="Kinds of media" data-media-filters>
+    <a href="#all" data-filter="all" aria-pressed="true">All</a>
+    {%- for type in types %}
+    <a href="#{{ type }}" data-filter="{{ type }}" aria-pressed="false">{{ type }}</a>
+    {%- endfor %}
+  </nav>
+  {%- endif %}
+
+  {%- if latest %}
+  <section class="latest">
+    <div class="latest__stage">
+      <div class="latest__frame">
+        <iframe src="{{ latest.url | relative_url }}" title="{{ latest.title | escape }}" loading="lazy"></iframe>
+      </div>
+      <div class="button-row">
+        <a class="button button--ink" href="{{ latest.url | relative_url }}">Open full screen</a>
+        {%- if latest.essay %}
+        <a class="button button--outline" href="{{ latest.essay | relative_url }}">Read the essay</a>
+        {%- endif %}
+      </div>
+    </div>
+    <div class="latest__info">
+      <div class="label label--grey">Latest · {{ latest.type }} · {{ latest.date | date: "%Y-%m-%d" }}</div>
+      <h2>{{ latest.title }}</h2>
+      {%- if latest.subtitle %}
+      <p class="latest__subtitle">{{ latest.subtitle }}</p>
+      {%- endif %}
+      <p>{{ latest.line }}</p>
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if site.data.media.size > 1 %}
+  <section class="earlier">
+    <div class="label label--grey">Earlier</div>
+    <div class="card-grid" data-media-grid>
+      {%- for item in site.data.media offset: 1 %}
+      {% include media-card.html item=item meta=true %}
+      {%- endfor %}
+    </div>
+  </section>
+  <script>
+    // The filter row shows or hides the earlier pieces by type.
+    (function () {
+      var row = document.querySelector('[data-media-filters]');
+      var grid = document.querySelector('[data-media-grid]');
+      if (!row || !grid) return;
+      row.addEventListener('click', function (event) {
+        var link = event.target.closest('[data-filter]');
+        if (!link) return;
+        event.preventDefault();
+        row.querySelectorAll('[data-filter]').forEach(function (a) {
+          a.setAttribute('aria-pressed', a === link ? 'true' : 'false');
+        });
+        grid.querySelectorAll('[data-type]').forEach(function (card) {
+          card.hidden = link.dataset.filter !== 'all' && card.dataset.type !== link.dataset.filter;
+        });
+      });
+    })();
+  </script>
+  {%- endif %}
+</div>

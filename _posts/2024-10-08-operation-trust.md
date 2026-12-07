@@ -41,13 +41,13 @@ Here's what to expect –
 
 # **Operation Trust  **
 
-From the moment they seized power in Petrograd (now St. Petersburg) in October 1917, the Russian Soviets faced a critical challenge: how to convince the rest of the Russian population that they were, in fact and not just in name, the new rulers of Russia. This sparked The Russian Civil War and is often cited as the origin of modern covert action, marking the birth of the [Cheka](https://en.wikipedia.org/wiki/Cheka), the precursor to the KGB and now the FSB intelligence service. In an uncanny twist of history, the Cheka named its first campaign of deception, misinformation, and propaganda — Operation Trust{% sidenote 'sn-1' 'See original for footnote content' %}.
+From the moment they seized power in Petrograd (now St. Petersburg) in October 1917, the Russian Soviets faced a critical challenge: how to convince the rest of the Russian population that they were, in fact and not just in name, the new rulers of Russia. This sparked The Russian Civil War and is often cited as the origin of modern covert action, marking the birth of the [Cheka](https://en.wikipedia.org/wiki/Cheka), the precursor to the KGB and now the FSB intelligence service. In an uncanny twist of history, the Cheka named its first campaign of deception, misinformation, and propaganda — Operation Trust{% sidenote 'sn-1' "**CIA.** _A Digest of Evidence on the Red Army Offensive Plans and Related Matters._ Central Intelligence Agency, declassified document, 1950, https://www.cia.gov/readingroom/docs/CIA-RDP78-03362A002200040004-7.pdf." %}.
 
 Felix Dzerzhinsky, head of the Cheka, was the architect of the Trust. Recognizing the threat posed by émigré leaders of the anti-Bolshevik and anti-Red, [White movement](https://en.wikipedia.org/wiki/White_movement), he sought to neutralize them through an elaborate deception. To this end, he established a honeypot: a fake anti-Bolshevik resistance organization called the "Monarchist Union of Central Russia" (MUCR). To lead this front organization, the Cheka turned to (or coerced) Aleksandr Yakushev, a former Imperial (i.e., White) bureaucrat who was then serving as a trade minister. Yakushev's position allowed him to travel abroad, making him an ideal double agent.
 
-Through Yakushev, the Cheka was able not only able to feed misinformation to the émigrés leaders abroad, they were also able to identify who the émigrés were still communicating with within Russia itself. Yakushev would make contact with those sleeper cells and in the meeting, he would also introduce them to a local MUCR contact, who was, in reality, a Cheka agent. While much of The Trust's success came from disrupting information flows and hindering the White opposition's attempts to organize, it also achieved more direct victories: luring one émigré to return and exposing one British Intelligence agent, both of which led to their deaths{% sidenote 'sn-2' 'See original for footnote content' %}.
+Through Yakushev, the Cheka was able not only able to feed misinformation to the émigrés leaders abroad, they were also able to identify who the émigrés were still communicating with within Russia itself. Yakushev would make contact with those sleeper cells and in the meeting, he would also introduce them to a local MUCR contact, who was, in reality, a Cheka agent. While much of The Trust's success came from disrupting information flows and hindering the White opposition's attempts to organize, it also achieved more direct victories: luring one émigré to return and exposing one British Intelligence agent, both of which led to their deaths{% sidenote 'sn-2' "**Harris, Steven.** _The Trust: The Classic Example of Sovite Manipulation._ Defense Technical Information Center, 1985, https://apps.dtic.mil/sti/tr/pdf/ADA161389.pdf." %}.
 
-Operation Trust lasted from 1921-1926, during which time, it expanded to hundreds of agents, thousands of people. Comprising 37 volumes of files, filled with code names, new code names, double agents, and interlocking operations such that in the 1990s when John Costello and Oleg Tsarev reviewed the files they described it as "the complexity of a symphonic score”{% sidenote 'sn-3' 'See original for footnote content' %}. To this day, even Russian historians struggle to separate fact from fiction within Operation Trust — which was precisely its intention. In the aftermath, the scattered pockets of White resistance were left in a state of paranoia, distrusting everyone, especially those claiming to be fellow Whites.
+Operation Trust lasted from 1921-1926, during which time, it expanded to hundreds of agents, thousands of people. Comprising 37 volumes of files, filled with code names, new code names, double agents, and interlocking operations such that in the 1990s when John Costello and Oleg Tsarev reviewed the files they described it as "the complexity of a symphonic score”{% sidenote 'sn-3' "**John Costello and Oleg Tsarev.** _Deadly Illusions: The KGB Orlov Dossier Reveals Stalin's Master Spy._ Crown Publishers, 1993, Amazon, https://www.amazon.com/Deadly-Illusions-Dossier-Reveals-Stalins/dp/0517588501." %}. To this day, even Russian historians struggle to separate fact from fiction within Operation Trust — which was precisely its intention. In the aftermath, the scattered pockets of White resistance were left in a state of paranoia, distrusting everyone, especially those claiming to be fellow Whites.
 
 Operation Trust serves as an illustration of the cascading effects when trust in a society crumbles. It demonstrates how the erosion of trust not only cripples the ability to organize but also undermines our capacity to discern truth from falsehood. Yet, by examining its antithesis, an operation designed to destroy trust, we can more clearly define and understand the elements crucial for maintaining a trusting, functional society.
 
@@ -85,7 +85,7 @@ Trust, while not directly transferable, can be cultivated through reputation. Th
 
 ## **Signals  **
 
-While MUCR and its agents rarely told the truth, their approach was masterful in its manipulation of signals of trust. As Geoffery Bailey describes Yakushev’s approach in his book “The Conspirators”{% sidenote 'sn-4' 'See original for footnote content' %} : 
+While MUCR and its agents rarely told the truth, their approach was masterful in its manipulation of signals of trust. As Geoffery Bailey describes Yakushev’s approach in his book “The Conspirators”{% sidenote 'sn-4' "**Bailey, Geoffrey.** _The_ _Conspirators._ London: Gollancz. 1961, Amazon, https://www.amazon.com/Conspirators-GEOFFREY-BAILEY/dp/B0000CKYH2 Highly recommend this book, it is a great early history of spycraft." %} : 
 
 > ...his patriotism seemed so genuine and what he said resembled so little the gloomy reports that had been his listeners' main diet since they fled their country; it was so hopeful and corresponded so completely to what they wished to hear, and what they wished to believe, that...he seems to have had little difficulty in convincing them that he was telling the truth.
 
@@ -111,22 +111,4 @@ Operation Trust's endpoint serves as our starting point for a deeper investigati
 
 How and why do you trust yourself? 
 
-That is the topic of our next chapter - An Axiom of the Mind. 
-
-[1](#footnote-anchor-1)
-
-**CIA.** _A Digest of Evidence on the Red Army Offensive Plans and Related Matters._ Central Intelligence Agency, declassified document, 1950, https://www.cia.gov/readingroom/docs/CIA-RDP78-03362A002200040004-7.pdf.
-
-[2](#footnote-anchor-2)
-
-**Harris, Steven.** _The Trust: The Classic Example of Sovite Manipulation._ Defense Technical Information Center, 1985, https://apps.dtic.mil/sti/tr/pdf/ADA161389.pdf.
-
-[3](#footnote-anchor-3)
-
-**John Costello and Oleg Tsarev.** _Deadly Illusions: The KGB Orlov Dossier Reveals Stalin's Master Spy._ Crown Publishers, 1993, Amazon, https://www.amazon.com/Deadly-Illusions-Dossier-Reveals-Stalins/dp/0517588501.
-
-[4](#footnote-anchor-4)
-
-**Bailey, Geoffrey.** _The_ _Conspirators._ London: Gollancz. 1961, Amazon, https://www.amazon.com/Conspirators-GEOFFREY-BAILEY/dp/B0000CKYH2
-
-Highly recommend this book, it is a great early history of spycraft. 
+That is the topic of our next chapter - An Axiom of the Mind.

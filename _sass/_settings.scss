@@ -1,22 +1,50 @@
-/* This file contains all the constants for colors and font styles */
+// Design tokens. Every colour, face and measure on the site comes from here.
 
-$body-font: ETBembo, "Chronicle Text G2", Palatino, "Palatino Linotype", "Palatino LT STD", "Book Antiqua", Georgia, serif;
-// Note that Gill Sans is the top of the stack and corresponds to what is used in Tufte's books
-// However, it is not a free font, so if it is not present on the computer that is viewing the webpage
-// The free Google 'Lato' font is used instead. It is similar.
-$sans-font: "Gill Sans", "Gill Sans MT", "Gotham Narrow", "Lato", Calibri, sans-serif;
-$code-font: Consolas, "Liberation Mono", Menlo, Courier, monospace;
-$url-font: "Lucida Console", "Lucida Sans Typewriter", Monaco, "Bitstream Vera Sans Mono", monospace;
+// Colour
+$ink: #15171a;          // text, rules, dark bands
+$paper: #ffffff;        // page ground
+$grey: #55595c;         // labels, dates
+$margin-text: #2c2f33;  // sidenotes, captions
+$hairline: #c9ccd0;     // rules between rows
+$orange: #c2541b;       // "you can act here": Subscribe, the mark, link hover
+$green: #4f8060;        // studies in progress or completed
+$purple: #5d3f7a;       // studies that did not work
+$highlight: #e3ece6;    // <mark> background
+$code-ground: #f1f2f3;  // inline code and code blocks
 
-/* Color variables now reference CSS custom properties from _themes.scss
- * This allows runtime theme switching while maintaining backward compatibility
- */
-$text-color: var(--color-text);
-$bg-color: var(--color-bg);
-$contrast-color: var(--color-accent);
-$border-color: var(--color-border);
-$border-color-light: var(--color-border-light);
-$link-style: underline; // choices are 'color' or 'underline'. Color option styles links with $contrast-color set above
+// Type. The body face lives in this one variable.
+$body-font: 'Spectral', Georgia, serif;
+$display-font: 'Josefin Sans', 'Century Gothic', sans-serif;
+$code-font: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
+// Measure. Every gap, rule and square is a multiple of the unit
+// (3, 6 and 9px appear as fractions of it).
+$unit: 12px;
+$rule-opener: 12px;   // section openers, masthead bar on home
+$rule-masthead: 6px;  // masthead bar on inner pages
+$rule-heavy: 3px;     // ordinary heavy rule
+$rule-row: 1px;       // rows
 
+$page-max: 1296px;    // widest the content gets
+$gutter: 48px;        // page margin, desktop
+$gutter-phone: 24px;  // page margin, phone
+$text-max: 720px;     // essay text column
+$margin-min: 240px;   // essay margin column
+$margin-max: 320px;
+$margin-gap: 64px;    // between text and margin columns
 
+$phone: 760px;        // the one breakpoint
+$notes-inline: 960px; // below this an essay has no room for a margin column
+
+// Spaced capitals in the display face.
+@mixin label($size: 13px, $spacing: 0.26em, $weight: 600) {
+  font-family: $display-font;
+  font-weight: $weight;
+  font-size: $size;
+  letter-spacing: $spacing;
+  text-transform: uppercase;
+}
+
+@mixin phone {
+  @media (max-width: $phone) { @content; }
+}

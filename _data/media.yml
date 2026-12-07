@@ -1,0 +1,21 @@
+# Drives the media page and the media row on the home page. Newest first.
+# The first entry is shown large at the top of the media page.
+# type:  one word; the filter row on the media page is built from the types in use
+# url:   where the artifact lives. It opens in the page and full screen.
+# image: a preview picture, about 3 by 2
+# essay: optional, the address of the essay that goes with it
+- title: "World War Meme: The Turkish Skirmish"
+  subtitle: "Ten Days of a Fight on X, Lane by Lane"
+  line: "Every post about the fight on X, October 18 to 28, 2026, in a lane for where its author is from. Play it through and click the marked posts to read them. Explicit content."
+  type: visualization
+  date: 2026-12-03
+  url: /projects/world-war-meme/
+  image: /assets/img/media/world-war-meme.jpg
+- title: "Mersenne Prime Visualization"
+  subtitle: "Turning the Largest Known Numbers into Color, Shape, and Sound"
+  line: "An interactive tool that computes these numbers in your browser and turns every digit into a visual and auditory experience."
+  type: visualization
+  date: 2026-02-25
+  url: /projects/mersenne-primes/
+  image: /assets/img/media/mersenne-primes.jpg
+  essay: /articles/26/mersenne-prime-visualization

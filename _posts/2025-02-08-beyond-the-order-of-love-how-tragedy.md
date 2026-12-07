@@ -86,7 +86,7 @@ However, there is one solution that does work implicitly - **max out the signal 
 
 Messages are signals, and people judge the value of a signal by how much it costs to produce. This is why talk is a cheap signal, while behaviors are even more valued, and grand gestures are valued even more still.
 
-When Jesus pays the ultimate price with his life, it sends a signal of inspiration to his followers, who are then inspired to follow suit. This signal was made even stronger because the ticket out was cheap talk, simply say “I’m not a Christian.” The authorities would even give people three chances to say it before putting Jesus and the martyrs to death. But when faced with the choice of saying wittle-white-weasle-words or dying a torturous death, they put their words first, and that’s why other people believed those words{% sidenote 'sn-1' 'See original for footnote content' %}.
+When Jesus pays the ultimate price with his life, it sends a signal of inspiration to his followers, who are then inspired to follow suit. This signal was made even stronger because the ticket out was cheap talk, simply say “I’m not a Christian.” The authorities would even give people three chances to say it before putting Jesus and the martyrs to death. But when faced with the choice of saying wittle-white-weasle-words or dying a torturous death, they put their words first, and that’s why other people believed those words{% sidenote 'sn-1' "Why did the martyrs do it? Well, they were the unique type of people who found meaning and certainty in a belief. It doesn’t mean that they are right - it just means that they were _very confident_ that they were right." %}.
 
 Morbid to realize - but the Missionary to the Island of Blue Eyes likely died for telling them that one of them had blue eyes. (Life Advice - If you tell an unpopular truth, you better be funny, or they kill you.)
 
@@ -104,7 +104,7 @@ We say faith requires trust without proof, but these martyrs didn't just spread 
 
 ### **IV Resurrection Games**
 
-Early Christian COOPERATE-BOTS won the world with a game theory of resurrection through common knowledge. In Axelrod's Game, the COOPERATE-BOTS get eliminated with the introduction of even a single sociopath. However, if each eliminated COOPERATE-BOT spawns 2{% sidenote 'sn-2' 'See original for footnote content' %} more COOPERATE-BOTS through common knowledge, the equilibrium is a majority of COOPERATE-BOTS. Unfortunately, sociopaths never disappear, but they also never dominate.
+Early Christian COOPERATE-BOTS won the world with a game theory of resurrection through common knowledge. In Axelrod's Game, the COOPERATE-BOTS get eliminated with the introduction of even a single sociopath. However, if each eliminated COOPERATE-BOT spawns 2{% sidenote 'sn-2' "Several factors including the treatment of women and children, as well as mutual aid practices during times of plague and famine also played important roles, but is off-topic. https://www.amazon.com/Rise-Christianity-Marginal-Religious-Centuries" %} more COOPERATE-BOTS through common knowledge, the equilibrium is a majority of COOPERATE-BOTS. Unfortunately, sociopaths never disappear, but they also never dominate.
 
 But it’s important to note that the story that won the common knowledge game was one of tragic death, _not one of hopeful resurrection_. The Irish still understand the power of this tragic hero, whereas the British have forgotten it.
 
@@ -141,11 +141,3 @@ On the  [podcast](https://youtu.be/9x79M3EMQhI?si=vyIrmx2N9WeE1s68&t=3240), Mark
 > If it was a trolley problem and I had to die so that everyone else didn’t have to live enslaved, I’d probably die for that.
 
 I think everyone would say the same thing because this idea is now common knowledge, and it even admits that common knowledge as a tragedy not a hero’s journey. Jim chooses to die as Jesus dies, but in doing so, they are resurrected as common symbols so that the idea lives, grows, and wins.
-
-[1](#footnote-anchor-1)
-
-Why did the martyrs do it? Well, they were the unique type of people who found meaning and certainty in a belief. It doesn’t mean that they are right - it just means that they were _very confident_ that they were right. 
-
-[2](#footnote-anchor-2)
-
-Several factors including the treatment of women and children, as well as mutual aid practices during times of plague and famine also played important roles, but is off-topic. https://www.amazon.com/Rise-Christianity-Marginal-Religious-Centuries

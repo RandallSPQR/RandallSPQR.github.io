@@ -1,8 +1,47 @@
 ---
 layout: default
+section: writing
 ---
-<h1>{{ page.title}}</h1>
-<p class="subtitle">{{ page.date | date: "%B %-d, %Y" }}</p>
+{%- include essays.html -%}
+{%- assign area = site.data.areas | where: "slug", page.categories.first | first -%}
+{%- assign mark = page.mark | default: "open" -%}
+{%- assign project = page.project | default: "terminus" -%}
+<article class="wrap">
+  <header class="post-head">
+    <div class="post-head__label">
+      <span class="mark mark--{{ project }} mark--{{ mark }}" aria-hidden="true"></span>
+      <span>Essay{% if area %} · <a href="{{ '/category/' | append: area.slug | append: '/' | relative_url }}">{{ area.tag }}</a>{% endif %} · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y-%m-%d" }}</time></span>
+    </div>
+    <h1 class="post-head__title">{{ page.title }}</h1>
+    {%- if page.subtitle %}
+    <p class="post-head__subtitle">{{ page.subtitle }}</p>
+    {%- endif %}
+    <div class="short-rule" aria-hidden="true"></div>
+  </header>
 
-{{ content }}
+  <div class="prose">
+    {{ content }}
+  </div>
 
+  {% include subscribe.html class="subscribe--opener" %}
+
+  {%- comment -%}Previous and next among the essays only.{%- endcomment -%}
+  {%- for e in essays -%}
+    {%- if e.url == page.url -%}
+      {%- assign older_i = forloop.index0 | plus: 1 -%}
+      {%- assign newer_i = forloop.index0 | minus: 1 -%}
+      {%- assign older = essays[older_i] -%}
+      {%- if newer_i >= 0 -%}{%- assign newer = essays[newer_i] -%}{%- endif -%}
+    {%- endif -%}
+  {%- endfor %}
+  {%- if older or newer %}
+  <nav class="post-nav" aria-label="More essays">
+    {%- if older %}
+    <a class="plain" href="{{ older.url | relative_url }}"><span class="label">Previous</span><span class="post-nav__title hit">{{ older.title }}</span></a>
+    {%- endif %}
+    {%- if newer %}
+    <a class="plain" href="{{ newer.url | relative_url }}"><span class="label">Next</span><span class="post-nav__title hit">{{ newer.title }}</span></a>
+    {%- endif %}
+  </nav>
+  {%- endif %}
+</article>

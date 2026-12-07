@@ -1,0 +1,6 @@
+{%- comment -%}
+Sets `essays`: every post that belongs to one of the four areas in
+_data/areas.yml, newest first. Demo, guide and theme posts fall outside.
+{%- endcomment -%}
+{%- assign area_slugs = site.data.areas | map: "slug" -%}
+{%- assign essays = site.posts | where_exp: "p", "area_slugs contains p.categories.first" -%}

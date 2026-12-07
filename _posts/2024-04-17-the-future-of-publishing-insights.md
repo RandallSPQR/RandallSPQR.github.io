@@ -39,7 +39,7 @@ For me personally, I am writing for the explicit purpose of connecting with peop
 
 Saying it like that makes me cringe in self-awareness, but I cringe a little less today. 
 
-Coleman Hughes, author of The End of Race, made the point that writing at length is a process of discovering the how and why of what you think, it’s a statement of first principles. And actually committing to doing that has a halo-brand effect{% sidenote 'sn-1' 'See original for footnote content' %}. 
+Coleman Hughes, author of The End of Race, made the point that writing at length is a process of discovering the how and why of what you think, it’s a statement of first principles. And actually committing to doing that has a halo-brand effect{% sidenote 'sn-1' "Ultimately they were talking about Personal Brand Equity, which I attribute to Social Trust." %}. 
 
 But earlier, Sahil Lavingia, founder and CEO of Gumroad, used a better word when he compared a book to a totem. From etymonline[.com a Totem](https://www.etymonline.com/word/totem):
 
@@ -47,7 +47,7 @@ But earlier, Sahil Lavingia, founder and CEO of Gumroad, used a better word when
 
 A totem is a logo, a social tattoo. 
 
-Which I love as a thought. For all the dirsion that participation-trophies have received, I have always loved any activity that creates its own prize{% sidenote 'sn-2' 'See original for footnote content' %}. My takeaway was that the form factor of a book, a bounded text telling a story, has a social signaling value above and beyond the success of the book itself. 
+Which I love as a thought. For all the dirsion that participation-trophies have received, I have always loved any activity that creates its own prize{% sidenote 'sn-2' "Like woodworking." %}. My takeaway was that the form factor of a book, a bounded text telling a story, has a social signaling value above and beyond the success of the book itself. 
 
 By analogy- 
 
@@ -135,12 +135,4 @@ It's one of those books where the idea is simple, yet the book with its imagery,
 
 and her fabulous vintage Asian-style suit. 
 
-And Norm McDonald’s baby brother, Dylan O’Sullivan of 
-
-[1](#footnote-anchor-1)
-
-Ultimately they were talking about Personal Brand Equity, which I attribute to Social Trust.
-
-[2](#footnote-anchor-2)
-
-Like woodworking.
+And Norm McDonald’s baby brother, Dylan O’Sullivan of

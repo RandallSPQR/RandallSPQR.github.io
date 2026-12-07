@@ -1,0 +1,9 @@
+{%- assign item = include.item -%}
+<a class="card plain" href="{{ item.url | relative_url }}" data-type="{{ item.type }}">
+  <span class="card__preview">{% if item.image %}<img src="{{ item.image | relative_url }}" alt="" loading="lazy">{% endif %}</span>
+  {%- if include.meta %}
+  <span class="card__meta">{{ item.type }} · {{ item.date | date: "%Y-%m-%d" }}</span>
+  {%- endif %}
+  <span class="card__title hit">{{ item.title }}</span>
+  <span class="card__line">{{ item.line }}</span>
+</a>

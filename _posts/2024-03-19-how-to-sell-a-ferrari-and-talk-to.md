@@ -107,7 +107,7 @@ The core of both books is that you do not change someone’s mind through reason
 
 Not Yours. 
 
-The best-defined method for one-on-one persuasion actually comes from a group that calls themselves [Street Epistemologist](https://www.youtube.com/channel/UCocP40a_UvRkUAPLD5ezLIQ)s.{% sidenote 'sn-1' 'See original for footnote content' %} These people will literally ask random people on the street if they want to discuss their beliefs on anything, religion, vaccines, politics, you name it. Collectively they have recorded, analyzed and debriefed on hundreds of these conversations, and they have outlined the most detailed elements of what a persuasive conversation looks like. 
+The best-defined method for one-on-one persuasion actually comes from a group that calls themselves [Street Epistemologist](https://www.youtube.com/channel/UCocP40a_UvRkUAPLD5ezLIQ)s.{% sidenote 'sn-1' "Street Epistemology is a useful group to learn from because they have rigorously tested their methods. This is not an endorsement of their Epistemology, with which I have my philosophical disagreements. But we can learn from everyone!" %} These people will literally ask random people on the street if they want to discuss their beliefs on anything, religion, vaccines, politics, you name it. Collectively they have recorded, analyzed and debriefed on hundreds of these conversations, and they have outlined the most detailed elements of what a persuasive conversation looks like. 
 
 1 - **Start with rapport**. The benefit of small talk is to show that we are honest and harmless. No one wants to be deceived just as no one wants to be shamed. Even trivial things like sports affiliations can create bonds of trust. Deeper things like faith and parenthood even more so. The point is to settle on a common value, these things are good. 
 
@@ -225,8 +225,4 @@ It’s not arguing.
 
 It’s not convincing 
 
-It’s Persuading. 
-
-[1](#footnote-anchor-1)
-
-Street Epistemology is a useful group to learn from because they have rigorously tested their methods. This is not an endorsement of their Epistemology, with which I have my philosophical disagreements. But we can learn from everyone! 
+It’s Persuading.

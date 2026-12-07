@@ -1,0 +1,11 @@
+<div class="agent-strip">
+  {% include mark.html size=18 panes="#15171a" %}
+  <strong>Agents</strong>
+  <span class="agent-strip__phrases">
+    {%- if site.terminus_url and site.terminus_url != "" %}
+    <span>Read <a href="{{ site.terminus_url }}">{{ site.terminus_url | remove: "https://" | remove: "http://" }}</a> first</span>
+    {%- endif %}
+    <span>{% if page.md_twin %}<a href="{{ page.md_twin | relative_url }}">Each page has a .md twin</a>{% else %}Each page has a .md twin{% endif %}</span>
+    <span>Same text as people get</span>
+  </span>
+</div>
